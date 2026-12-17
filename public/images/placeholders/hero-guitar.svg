@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none" role="img" aria-label="Placeholder Gitar Elektrik Studio">
+  <defs>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9A05C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C9A05C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunburstBody" x1="210" y1="265" x2="210" y2="475" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D99B4E"/>
+      <stop offset="50%" stop-color="#8C4218"/>
+      <stop offset="100%" stop-color="#22120B"/>
+    </linearGradient>
+    <linearGradient id="mapleNeck" x1="200" y1="55" x2="220" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7C998"/>
+      <stop offset="100%" stop-color="#A87A45"/>
+    </linearGradient>
+    <linearGradient id="pickguard" x1="165" y1="295" x2="265" y2="435" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#D6C8AF"/>
+    </linearGradient>
+  </defs>
+  <!-- Floor Shadow & Warm Light -->
+  <ellipse cx="210" cy="518" rx="125" ry="22" fill="url(#floorGlow)"/>
+  <ellipse cx="210" cy="522" rx="80" ry="12" fill="#050506" fill-opacity="0.8"/>
+
+  <!-- Guitar Stand -->
+  <path d="M138 520 L205 375 L278 520" stroke="#2D2D34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 492 L262 492" stroke="#1E1E24" stroke-width="8" stroke-linecap="round"/>
+  <path d="M156 462 C175 480 245 480 264 462" stroke="#3F3F47" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Headstock (no brand text) -->
+  <path d="M202 36 C214 26 238 30 242 48 C244 62 232 78 220 96 L200 96 C198 76 196 48 202 36 Z" fill="url(#mapleNeck)" stroke="#6C4924" stroke-width="1.5"/>
+  <!-- Tuning Pegs -->
+  <circle cx="195" cy="45" r="4" fill="#C9A05C"/>
+  <circle cx="194" cy="56" r="4" fill="#C9A05C"/>
+  <circle cx="193" cy="67" r="4" fill="#C9A05C"/>
+  <circle cx="192" cy="78" r="4" fill="#C9A05C"/>
+  <circle cx="192" cy="89" r="3.5" fill="#C9A05C"/>
+
+  <!-- Neck & Fretboard -->
+  <rect x="199" y="95" width="22" height="195" rx="3" fill="#2A1A14" stroke="#6E4F2F" stroke-width="1.2"/>
+  <g stroke="#C9A05C" stroke-opacity="0.55" stroke-width="1.2">
+    <line x1="200" y1="112" x2="220" y2="112"/>
+    <line x1="200" y1="129" x2="220" y2="129"/>
+    <line x1="200" y1="146" x2="220" y2="146"/>
+    <line x1="200" y1="162" x2="220" y2="162"/>
+    <line x1="200" y1="178" x2="220" y2="178"/>
+    <line x1="200" y1="194" x2="220" y2="194"/>
+    <line x1="200" y1="210" x2="220" y2="210"/>
+    <line x1="200" y1="225" x2="220" y2="225"/>
+    <line x1="200" y1="240" x2="220" y2="240"/>
+    <line x1="200" y1="254" x2="220" y2="254"/>
+    <line x1="200" y1="268" x2="220" y2="268"/>
+  </g>
+  <!-- Fret Markers -->
+  <circle cx="210" cy="137" r="2" fill="#E8DCC6"/>
+  <circle cx="210" cy="170" r="2" fill="#E8DCC6"/>
+  <circle cx="210" cy="202" r="2" fill="#E8DCC6"/>
+  <circle cx="210" cy="233" r="2" fill="#E8DCC6"/>
+
+  <!-- Guitar Double-Cutaway Body -->
+  <path d="M196 274 C180 264 162 280 156 306 C152 325 162 344 150 368 C134 400 132 452 164 472 C196 492 238 490 266 468 C294 446 290 396 272 362 C261 341 268 318 258 292 C250 272 232 270 223 288 C219 294 202 294 196 274 Z" fill="url(#sunburstBody)" stroke="#C9A05C" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Pickguard -->
+  <path d="M198 296 C178 308 168 340 162 372 C158 394 166 420 184 434 C206 450 244 445 256 422 C266 402 252 376 238 358 C227 344 226 312 222 296 Z" fill="url(#pickguard)" fill-opacity="0.95"/>
+
+  <!-- Pickups & Hardware -->
+  <rect x="193" y="308" width="34" height="10" rx="4" fill="#18181B" stroke="#C9A05C" stroke-width="0.8"/>
+  <rect x="193" y="338" width="34" height="10" rx="4" fill="#18181B" stroke="#C9A05C" stroke-width="0.8"/>
+  <rect x="192" y="368" width="36" height="11" rx="4" transform="rotate(-7 210 373)" fill="#18181B" stroke="#C9A05C" stroke-width="0.8"/>
+  <rect x="188" y="400" width="44" height="18" rx="3" fill="#C9A05C" fill-opacity="0.9"/>
+
+  <!-- Knobs -->
+  <circle cx="242" cy="390" r="6" fill="#EDE4D2" stroke="#9B896D" stroke-width="1"/>
+  <circle cx="244" cy="410" r="6" fill="#EDE4D2" stroke="#9B896D" stroke-width="1"/>
+  <circle cx="235" cy="428" r="6" fill="#EDE4D2" stroke="#9B896D" stroke-width="1"/>
+
+  <!-- Strings -->
+  <g stroke="#EAE4D7" stroke-opacity="0.55" stroke-width="0.7">
+    <line x1="204" y1="95" x2="202" y2="405"/>
+    <line x1="206.5" y1="95" x2="205.5" y2="405"/>
+    <line x1="209" y1="95" x2="209" y2="405"/>
+    <line x1="211.5" y1="95" x2="212.5" y2="405"/>
+    <line x1="214" y1="95" x2="216" y2="405"/>
+    <line x1="216.5" y1="95" x2="219.5" y2="405"/>
+  </g>
+</svg>

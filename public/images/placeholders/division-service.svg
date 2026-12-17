@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="Placeholder Servis dan Restorasi">
+  <defs>
+    <radialGradient id="g5" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#C9A05C" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#g5)"/>
+  <circle cx="120" cy="120" r="54" stroke="#C9A05C" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M96 92 C96 80 110 74 120 84 C130 74 144 80 144 92 L134 102 L134 148 C134 156 128 164 120 164 C112 164 106 156 106 148 L106 102 Z" fill="#C9A05C" fill-opacity="0.22" stroke="#DFBA78" stroke-width="2.2"/>
+  <line x1="120" y1="68" x2="120" y2="172" stroke="#C9A05C" stroke-opacity="0.4" stroke-width="1.5"/>
+</svg>

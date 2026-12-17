@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none" role="img" aria-label="Placeholder Gitar Akustik Kustom">
+  <defs>
+    <radialGradient id="acStage" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#292219"/>
+      <stop offset="55%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#121215"/>
+    </radialGradient>
+    <linearGradient id="sitka" x1="210" y1="242" x2="210" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7BC7C"/>
+      <stop offset="55%" stop-color="#C88D48"/>
+      <stop offset="100%" stop-color="#8F5724"/>
+    </linearGradient>
+    <linearGradient id="roseNeck" x1="210" y1="80" x2="210" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C2214"/>
+      <stop offset="100%" stop-color="#231209"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="560" fill="url(#acStage)"/>
+  <ellipse cx="210" cy="498" rx="92" ry="14" fill="#040405" fill-opacity="0.88"/>
+  <!-- Unbranded Headstock -->
+  <path d="M194 42 H226 L222 92 H198 Z" fill="#3B2113" stroke="#C9A05C" stroke-opacity="0.45" stroke-width="1.4"/>
+  <g fill="#C9A05C">
+    <circle cx="189" cy="54" r="3.5"/>
+    <circle cx="189" cy="68" r="3.5"/>
+    <circle cx="189" cy="82" r="3.5"/>
+    <circle cx="231" cy="54" r="3.5"/>
+    <circle cx="231" cy="68" r="3.5"/>
+    <circle cx="231" cy="82" r="3.5"/>
+  </g>
+  <!-- Neck -->
+  <rect x="199" y="92" width="22" height="162" fill="url(#roseNeck)" stroke="#6E4A2E"/>
+  <!-- Acoustic Body -->
+  <path d="M188 242 C156 248 140 282 146 312 C152 336 140 356 130 384 C118 424 132 478 184 484 C202 486 218 486 236 484 C288 478 302 424 290 384 C280 356 268 336 274 312 C280 282 264 248 232 242 Z" fill="url(#sitka)" stroke="#4C2B15" stroke-width="4"/>
+  <path d="M188 242 C156 248 140 282 146 312 C152 336 140 356 130 384 C118 424 132 478 184 484 C202 486 218 486 236 484 C288 478 302 424 290 384 C280 356 268 336 274 312 C280 282 264 248 232 242 Z" stroke="#F4DEB3" stroke-opacity="0.45" stroke-width="1.2"/>
+  <!-- Soundhole & Abalone-Gold Rosette -->
+  <circle cx="210" cy="316" r="34" fill="#170E08"/>
+  <circle cx="210" cy="316" r="37" stroke="#DFBA78" stroke-opacity="0.75" stroke-width="2"/>
+  <circle cx="210" cy="316" r="42" stroke="#5A331B" stroke-width="1.5"/>
+  <!-- Tortoise Pickguard -->
+  <path d="M238 308 C260 324 260 364 238 374 C222 356 224 326 238 308 Z" fill="#461E11" fill-opacity="0.9"/>
+  <!-- Bridge -->
+  <path d="M174 402 H246 L242 422 H178 Z" fill="#2A150B"/>
+  <line x1="180" y1="410" x2="240" y2="410" stroke="#F5EFE2" stroke-width="2.5"/>
+  <!-- Strings -->
+  <g stroke="#EFE8D9" stroke-opacity="0.5" stroke-width="0.8">
+    <line x1="203" y1="92" x2="192" y2="410"/>
+    <line x1="206" y1="92" x2="199" y2="410"/>
+    <line x1="209" y1="92" x2="206" y2="410"/>
+    <line x1="212" y1="92" x2="213" y2="410"/>
+    <line x1="215" y1="92" x2="220" y2="410"/>
+    <line x1="218" y1="92" x2="227" y2="410"/>
+  </g>
+</svg>

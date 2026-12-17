@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title ?? (config('quenchless.name') . (config('quenchless.tagline') ? ' — ' . config('quenchless.tagline') : '')) }}</title>
+    <meta name="description" content="{{ config('quenchless.name') }} — Kurasi instrumen musik premium, workshop luthier kustom, dan solusi audio studio profesional.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Lobster&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="storefront-theme min-h-screen antialiased selection:bg-[#C9A05C] selection:text-[#0E0E10]">
+    <div class="storefront-shell flex min-h-screen flex-col text-white">
+        <x-storefront.navbar />
+
+        <main class="flex-1">
+            @yield('content')
+        </main>
+
+        <x-storefront.footer />
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleButton = document.getElementById('sf-mobile-menu-toggle');
+            const mobileDrawer = document.getElementById('sf-mobile-menu');
+            const openIcon = document.getElementById('sf-menu-open-icon');
+            const closeIcon = document.getElementById('sf-menu-close-icon');
+
+            if (toggleButton && mobileDrawer) {
+                const setDrawerState = function (isOpen) {
+                    toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    mobileDrawer.classList.toggle('hidden', !isOpen);
+                    if (openIcon && closeIcon) {
+                        openIcon.classList.toggle('hidden', isOpen);
+                        closeIcon.classList.toggle('hidden', !isOpen);
+                    }
+                };
+
+                toggleButton.addEventListener('click', function () {
+                    const isCurrentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
+                    setDrawerState(!isCurrentlyOpen);
+                });
+
+                mobileDrawer.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setDrawerState(false);
+                    });
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        setDrawerState(false);
+                    }
+                });
+            }
+
+            document.querySelectorAll('[data-wishlist-toggle]').forEach(function (button) {
+                button.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    const active = button.getAttribute('aria-pressed') === 'true';
+                    const nextState = !active;
+                    button.setAttribute('aria-pressed', nextState ? 'true' : 'false');
+                    button.classList.toggle('text-[#C9A05C]', nextState);
+                    button.classList.toggle('border-[#C9A05C]/60', nextState);
+                    button.classList.toggle('text-white/75', !nextState);
+                    const heartPath = button.querySelector('svg path');
+                    if (heartPath) {
+                        heartPath.setAttribute('fill', nextState ? 'currentColor' : 'none');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none" role="img" aria-label="Placeholder Synthesizer Analog Studio">
+  <defs>
+    <radialGradient id="synthStage" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#27221B"/>
+      <stop offset="55%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#121215"/>
+    </radialGradient>
+    <linearGradient id="walnut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A522C"/>
+      <stop offset="50%" stop-color="#5B3318"/>
+      <stop offset="100%" stop-color="#331B0B"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="210" y1="180" x2="210" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#26262C"/>
+      <stop offset="100%" stop-color="#141418"/>
+    </linearGradient>
+    <radialGradient id="sShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#030304" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#030304" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="560" fill="url(#synthStage)"/>
+  <ellipse cx="210" cy="405" rx="168" ry="18" fill="url(#sShadow)"/>
+  <!-- Tilted Perspective Body -->
+  <rect x="42" y="182" width="22" height="202" rx="4" fill="url(#walnut)" stroke="#A76E44" stroke-opacity="0.45"/>
+  <rect x="356" y="182" width="22" height="202" rx="4" fill="url(#walnut)" stroke="#A76E44" stroke-opacity="0.45"/>
+  <rect x="64" y="186" width="292" height="194" fill="url(#chassis)" stroke="#383842"/>
+  <!-- Top Control Panel -->
+  <rect x="76" y="196" width="268" height="72" rx="3" fill="#18181D" stroke="#2D2D36"/>
+  <!-- OLED Wave Display -->
+  <rect x="88" y="208" width="62" height="28" rx="3" fill="#0B0B0D" stroke="#C9A05C" stroke-opacity="0.45"/>
+  <path d="M96 222 C104 210 112 234 120 222 C128 210 136 234 142 222" stroke="#DFBA78" stroke-width="1.8"/>
+  <!-- Rotary Encoders -->
+  <g>
+    <circle cx="176" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="200" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="224" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="248" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="272" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="296" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="320" cy="216" r="7" fill="#2F2F36" stroke="#C9A05C" stroke-width="1.3"/>
+    <circle cx="176" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+    <circle cx="200" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+    <circle cx="224" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+    <circle cx="248" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+    <circle cx="272" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+    <circle cx="296" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+    <circle cx="320" cy="246" r="6" fill="#2F2F36" stroke="#DFBA78" stroke-opacity="0.7"/>
+  </g>
+  <!-- Pitch / Mod Wheels -->
+  <rect x="88" y="290" width="32" height="78" rx="3" fill="#101013" stroke="#2B2B32"/>
+  <rect x="94" y="302" width="8" height="46" rx="2" fill="#2E2E36" stroke="#C9A05C" stroke-opacity="0.5"/>
+  <rect x="106" y="302" width="8" height="46" rx="2" fill="#2E2E36" stroke="#C9A05C" stroke-opacity="0.5"/>
+  <!-- Keybed -->
+  <rect x="128" y="278" width="216" height="90" rx="2" fill="#F5EFE3"/>
+  <g stroke="#D0C7B6" stroke-width="1">
+    <line x1="146" y1="278" x2="146" y2="368"/>
+    <line x1="164" y1="278" x2="164" y2="368"/>
+    <line x1="182" y1="278" x2="182" y2="368"/>
+    <line x1="200" y1="278" x2="200" y2="368"/>
+    <line x1="218" y1="278" x2="218" y2="368"/>
+    <line x1="236" y1="278" x2="236" y2="368"/>
+    <line x1="254" y1="278" x2="254" y2="368"/>
+    <line x1="272" y1="278" x2="272" y2="368"/>
+    <line x1="290" y1="278" x2="290" y2="368"/>
+    <line x1="308" y1="278" x2="308" y2="368"/>
+    <line x1="326" y1="278" x2="326" y2="368"/>
+  </g>
+  <g fill="#16161B">
+    <rect x="140" y="278" width="11" height="54" rx="1"/>
+    <rect x="158" y="278" width="11" height="54" rx="1"/>
+    <rect x="194" y="278" width="11" height="54" rx="1"/>
+    <rect x="212" y="278" width="11" height="54" rx="1"/>
+    <rect x="230" y="278" width="11" height="54" rx="1"/>
+    <rect x="266" y="278" width="11" height="54" rx="1"/>
+    <rect x="284" y="278" width="11" height="54" rx="1"/>
+    <rect x="320" y="278" width="11" height="54" rx="1"/>
+  </g>
+</svg>

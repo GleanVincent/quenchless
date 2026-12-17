@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none" role="img" aria-label="Placeholder Interior Showroom Quenchless Music">
+  <defs>
+    <linearGradient id="wallDark" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1813"/>
+      <stop offset="55%" stop-color="#12100E"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <radialGradient id="nicheLight" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#DFBA78" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#1A130D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodFloor" x1="400" y1="360" x2="400" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221912"/>
+      <stop offset="100%" stop-color="#0C0A08"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="540" fill="url(#wallDark)"/>
+
+  <!-- Wood Slats Left Wall -->
+  <g stroke="#3A2B1F" stroke-width="6">
+    <line x1="28" y1="20" x2="28" y2="395"/>
+    <line x1="46" y1="20" x2="46" y2="395"/>
+    <line x1="64" y1="20" x2="64" y2="395"/>
+    <line x1="82" y1="20" x2="82" y2="395"/>
+    <line x1="360" y1="30" x2="360" y2="380"/>
+    <line x1="378" y1="30" x2="378" y2="380"/>
+    <line x1="720" y1="20" x2="720" y2="395"/>
+    <line x1="742" y1="20" x2="742" y2="395"/>
+    <line x1="764" y1="20" x2="764" y2="395"/>
+  </g>
+
+  <!-- Recessed Lit Guitar Display Niche Left -->
+  <rect x="108" y="65" width="228" height="225" rx="6" fill="#17120D" stroke="#C9A05C" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="108" y="65" width="228" height="225" rx="6" fill="url(#nicheLight)"/>
+  <!-- Hanging Acoustic Guitars Silhouettes -->
+  <g fill="#A86D37" stroke="#E5C083" stroke-opacity="0.5" stroke-width="1.2">
+    <rect x="150" y="96" width="5" height="65" rx="2"/>
+    <ellipse cx="152.5" cy="188" rx="22" ry="30"/>
+    <circle cx="152.5" cy="176" r="7" fill="#1B130C"/>
+
+    <rect x="220" y="96" width="5" height="65" rx="2"/>
+    <ellipse cx="222.5" cy="188" rx="22" ry="30"/>
+    <circle cx="222.5" cy="176" r="7" fill="#1B130C"/>
+
+    <rect x="290" y="96" width="5" height="65" rx="2"/>
+    <ellipse cx="292.5" cy="188" rx="20" ry="28"/>
+    <circle cx="292.5" cy="176" r="6" fill="#1B130C"/>
+  </g>
+
+  <!-- Center Warm Display Niche -->
+  <rect x="404" y="88" width="290" height="198" rx="6" fill="#17120D" stroke="#C9A05C" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="404" y="88" width="290" height="198" rx="6" fill="url(#nicheLight)"/>
+  <g fill="#7A4924" stroke="#C9A05C" stroke-opacity="0.45" stroke-width="1.2">
+    <rect x="458" y="114" width="4" height="58" rx="2"/>
+    <ellipse cx="460" cy="196" rx="18" ry="26"/>
+    <rect x="528" y="114" width="4" height="58" rx="2"/>
+    <ellipse cx="530" cy="196" rx="18" ry="26"/>
+    <rect x="598" y="114" width="4" height="58" rx="2"/>
+    <ellipse cx="600" cy="196" rx="18" ry="26"/>
+    <rect x="656" y="114" width="4" height="58" rx="2"/>
+    <ellipse cx="658" cy="196" rx="16" ry="24"/>
+  </g>
+
+  <!-- Floor -->
+  <polygon points="0,385 800,385 800,540 0,540" fill="url(#woodFloor)"/>
+  <line x1="0" y1="385" x2="800" y2="385" stroke="#C9A05C" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- Boutique Amps on Floor (no real brand logos) -->
+  <rect x="114" y="318" width="96" height="68" rx="4" fill="#19191D" stroke="#C9A05C" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="122" y="328" width="80" height="44" rx="2" fill="#2A241E"/>
+  <rect x="224" y="336" width="82" height="50" rx="4" fill="#19191D" stroke="#C9A05C" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Center Display Island Counter -->
+  <polygon points="340,362 560,362 595,436 310,436" fill="#2E2116" stroke="#C9A05C" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect x="330" y="362" width="245" height="92" rx="4" fill="#241911" stroke="#3E2D20" stroke-width="1.5"/>
+  <rect x="348" y="322" width="210" height="40" rx="3" fill="#C9A05C" fill-opacity="0.14" stroke="#DFBA78" stroke-opacity="0.45" stroke-width="1"/>
+
+  <!-- Ceiling Spotlights -->
+  <circle cx="220" cy="24" r="10" fill="#DFBA78" fill-opacity="0.7"/>
+  <circle cx="490" cy="24" r="10" fill="#DFBA78" fill-opacity="0.7"/>
+  <circle cx="650" cy="24" r="8" fill="#DFBA78" fill-opacity="0.55"/>
+
+  <!-- Subtle Label -->
+  <text x="400" y="502" text-anchor="middle" fill="#DFBA78" fill-opacity="0.65" font-family="sans-serif" font-size="14" letter-spacing="4">SHOWROOM QUENCHLESS MUSIC — PLACEHOLDER</text>
+</svg>

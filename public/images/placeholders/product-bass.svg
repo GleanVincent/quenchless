@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" fill="none" role="img" aria-label="Placeholder Bass Elektrik">
+  <defs>
+    <radialGradient id="p6" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#C9A05C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#p6)"/>
+  <rect x="193" y="42" width="14" height="175" fill="#2E1B12" stroke="#C9A05C" stroke-opacity="0.4"/>
+  <path d="M188 205 C166 196 154 220 156 248 C158 266 144 286 142 316 C140 352 168 374 202 374 C236 374 264 348 260 310 C257 284 242 268 244 242 C246 218 228 206 212 222 Z" fill="#462816" stroke="#C9A05C" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="180" y="254" width="40" height="14" rx="3" fill="#141418" stroke="#C9A05C"/>
+  <rect x="180" y="286" width="40" height="14" rx="3" fill="#141418" stroke="#C9A05C"/>
+  <rect x="178" y="324" width="44" height="14" rx="2" fill="#C9A05C"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none" role="img" aria-label="Placeholder Amplifier Tabung Studio">
+  <defs>
+    <radialGradient id="ampStage" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#29231B"/>
+      <stop offset="55%" stop-color="#151518"/>
+      <stop offset="100%" stop-color="#121215"/>
+    </radialGradient>
+    <linearGradient id="ampCabinet" x1="85" y1="165" x2="335" y2="435" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E2924"/>
+      <stop offset="50%" stop-color="#1D1B1A"/>
+      <stop offset="100%" stop-color="#121111"/>
+    </linearGradient>
+    <linearGradient id="tweedGrille" x1="100" y1="225" x2="320" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8AF82"/>
+      <stop offset="50%" stop-color="#9A8058"/>
+      <stop offset="100%" stop-color="#6B5639"/>
+    </linearGradient>
+    <pattern id="tweedWeave" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#A68C60" fill-opacity="0.22"/>
+      <path d="M0 0L8 8M8 0L0 8" stroke="#3D2E1B" stroke-opacity="0.28" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="controlChrome" x1="95" y1="175" x2="325" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A2622"/>
+      <stop offset="50%" stop-color="#3F3830"/>
+      <stop offset="100%" stop-color="#1D1A17"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#040405" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#040405" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="560" fill="url(#ampStage)"/>
+  <ellipse cx="210" cy="458" rx="142" ry="20" fill="url(#floorShadow)"/>
+  <!-- Handle -->
+  <path d="M162 162 C162 146 258 146 258 162" stroke="#181615" stroke-width="11" stroke-linecap="round"/>
+  <path d="M165 162 C165 148 255 148 255 162" stroke="#5C4934" stroke-width="2" stroke-linecap="round" stroke-opacity="0.6"/>
+  <!-- Rubber Feet -->
+  <rect x="104" y="438" width="22" height="11" rx="3" fill="#0B0B0D"/>
+  <rect x="294" y="438" width="22" height="11" rx="3" fill="#0B0B0D"/>
+  <!-- Cabinet Outer Shell -->
+  <rect x="82" y="164" width="256" height="276" rx="14" fill="url(#ampCabinet)" stroke="#4C3E2D" stroke-width="2"/>
+  <rect x="86" y="168" width="248" height="268" rx="12" stroke="#0B0B0C" stroke-width="2"/>
+  <!-- Corner Protectors -->
+  <path d="M82 184 V178 C82 170 88 164 96 164 H104" stroke="#8F8A82" stroke-width="3" stroke-linecap="round"/>
+  <path d="M316 164 H324 C332 164 338 170 338 178 V184" stroke="#8F8A82" stroke-width="3" stroke-linecap="round"/>
+  <!-- Top Control Strip -->
+  <rect x="100" y="180" width="220" height="36" rx="3" fill="url(#controlChrome)" stroke="#C9A05C" stroke-opacity="0.35"/>
+  <g fill="#DFBA78">
+    <circle cx="122" cy="198" r="6"/>
+    <circle cx="146" cy="198" r="6"/>
+    <circle cx="170" cy="198" r="6"/>
+    <circle cx="194" cy="198" r="6"/>
+    <circle cx="218" cy="198" r="6"/>
+    <circle cx="242" cy="198" r="6"/>
+  </g>
+  <circle cx="294" cy="198" r="6" fill="#C94A38" stroke="#6E1D15" stroke-width="1.5"/>
+  <circle cx="294" cy="198" r="2.5" fill="#FFB3A7" fill-opacity="0.8"/>
+  <!-- Speaker Grille -->
+  <rect x="100" y="226" width="220" height="194" rx="5" fill="url(#tweedGrille)"/>
+  <rect x="100" y="226" width="220" height="194" rx="5" fill="url(#tweedWeave)"/>
+  <!-- Subtle Speaker Cone Behind Cloth -->
+  <circle cx="210" cy="323" r="76" fill="#1C150E" fill-opacity="0.32"/>
+  <circle cx="210" cy="323" r="32" fill="#120E09" fill-opacity="0.28"/>
+  <!-- Rim Piping -->
+  <rect x="100" y="226" width="220" height="194" rx="5" stroke="#DFBA78" stroke-opacity="0.55" stroke-width="1.5"/>
+</svg>

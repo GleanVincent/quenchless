@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none" role="img" aria-label="Placeholder Mikrofon Kondensor Studio">
+  <defs>
+    <radialGradient id="micStage" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#29241D"/>
+      <stop offset="55%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#121215"/>
+    </radialGradient>
+    <linearGradient id="silverCyl" x1="166" y1="210" x2="254" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B5954"/>
+      <stop offset="28%" stop-color="#D6D3CB"/>
+      <stop offset="55%" stop-color="#9A968D"/>
+      <stop offset="85%" stop-color="#5E5B55"/>
+      <stop offset="100%" stop-color="#3C3A36"/>
+    </linearGradient>
+    <linearGradient id="meshHead" x1="170" y1="100" x2="250" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BDB9B0"/>
+      <stop offset="50%" stop-color="#76736C"/>
+      <stop offset="100%" stop-color="#3E3D39"/>
+    </linearGradient>
+    <pattern id="micMesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3H6M3 0V6" stroke="#1E1E22" stroke-opacity="0.45" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="420" height="560" fill="url(#micStage)"/>
+  <ellipse cx="210" cy="488" rx="74" ry="12" fill="#040405" fill-opacity="0.85"/>
+  <!-- Stand Shaft -->
+  <rect x="204" y="362" width="12" height="122" fill="#232329"/>
+  <rect x="192" y="352" width="36" height="22" rx="4" fill="#18181D" stroke="#45454E"/>
+  <!-- Shockmount Outer Arms -->
+  <path d="M132 280 C132 342 288 342 288 280" stroke="#222228" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="210" cy="276" rx="72" ry="24" stroke="#2D2D34" stroke-width="8"/>
+  <ellipse cx="210" cy="276" rx="72" ry="24" stroke="#C9A05C" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Mic Grille -->
+  <rect x="170" y="96" width="80" height="114" rx="40" fill="url(#meshHead)" stroke="#9B978F" stroke-width="1.5"/>
+  <circle cx="210" cy="146" r="20" fill="#C9A05C" fill-opacity="0.45"/>
+  <rect x="170" y="96" width="80" height="114" rx="40" fill="url(#micMesh)"/>
+  <!-- Mic Body -->
+  <rect x="168" y="198" width="84" height="148" rx="10" fill="url(#silverCyl)" stroke="#C9A05C" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="168" y="198" width="84" height="12" rx="2" fill="#B58E4C"/>
+  <!-- Elastic Shockmount Cords -->
+  <path d="M142 266 L168 258 M142 284 L168 292 M278 266 L252 258 M278 284 L252 292" stroke="#C9A05C" stroke-opacity="0.6" stroke-width="2"/>
+</svg>
