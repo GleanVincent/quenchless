@@ -110,7 +110,7 @@
                     </div>
 
                     <p class="max-w-lg text-base leading-relaxed text-[#C2BFB8]">
-                        Lebih dari sekadar toko, {{ config('quenchless.name') }} adalah rumah bagi para perajin, musisi, dan inovator audio. Kami menghadirkan instrumen pilihan kelas dunia serta layanan kustomisasi dan restorasi berstandar tinggi.
+                        {{ $storeProfile->description }}
                     </p>
 
                     <div class="pt-1">

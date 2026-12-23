@@ -10,7 +10,8 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
 
-new #[Layout('components.layouts.auth')] class extends Component {
+new #[Layout('components.layouts.auth')]
+    class extends Component {
     #[Validate('required|string|email')]
     public string $email = '';
 
@@ -28,7 +29,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
+        if (!Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -39,7 +40,9 @@ new #[Layout('components.layouts.auth')] class extends Component {
         RateLimiter::clear($this->throttleKey());
         Session::regenerate();
 
-        $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
+        $defaultRoute = Auth::user()->isAdmin() ? 'admin.dashboard' : 'dashboard';
+
+        $this->redirectIntended(default: route($defaultRoute, absolute: false), navigate: true);
     }
 
     /**
@@ -47,7 +50,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
      */
     protected function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        if (!RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
             return;
         }
 
@@ -68,49 +71,56 @@ new #[Layout('components.layouts.auth')] class extends Component {
      */
     protected function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->email).'|'.request()->ip());
+        return Str::transliterate(Str::lower($this->email) . '|' . request()->ip());
     }
 }; ?>
 
 <div class="flex flex-col gap-6">
-    <x-auth-header title="Log in to your account" description="Enter your email and password below to log in" />
+    <div class="q-auth-heading space-y-2">
+        <p class="q-auth-eyebrow">AKUN QUENCHLESS</p>
+        <h2>Selamat datang kembali</h2>
+        <p>Masuk untuk melanjutkan ke akun Anda.</p>
+    </div>
 
     <!-- Session Status -->
-    <x-auth-session-status class="text-center" :status="session('status')" />
+    <x-auth-session-status class="q-auth-status" :status="session('status')" />
 
-    <form wire:submit="login" class="flex flex-col gap-6">
+    <form wire:submit="login" class="q-auth-form flex flex-col gap-5">
         <!-- Email Address -->
-        <flux:input wire:model="email" label="{{ __('Email address') }}" type="email" name="email" required autofocus autocomplete="email" placeholder="email@example.com" />
+        <flux:input wire:model="email" label="Alamat email" type="email" name="email" required autofocus
+            autocomplete="email" placeholder="nama@email.com" />
 
         <!-- Password -->
-        <div class="relative">
-            <flux:input
-                wire:model="password"
-                label="{{ __('Password') }}"
-                type="password"
-                name="password"
-                required
-                autocomplete="current-password"
-                placeholder="Password"
-            />
+        <div class="relative" x-data="{ visible: false }">
+            <flux:input wire:model="password" label="Kata sandi" type="password" name="password" required
+                autocomplete="current-password" placeholder="Masukkan kata sandi" class="pr-12"
+                x-bind:type="visible ? 'text' : 'password'" />
+
+            <button type="button" x-on:click="visible = !visible"
+                x-bind:aria-label="visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                x-bind:title="visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                class="absolute right-2 bottom-1.5 inline-flex size-9 items-center justify-center rounded-md text-neutral-500 transition hover:bg-white/5 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <flux:icon name="eye" x-show="!visible" class="size-5" />
+                <flux:icon name="eye-slash" x-show="visible" class="size-5" />
+            </button>
 
             @if (Route::has('password.request'))
-                <x-text-link class="absolute right-0 top-0" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <x-text-link class="q-auth-link absolute right-0 top-0" href="{{ route('password.request') }}">
+                    Lupa kata sandi?
                 </x-text-link>
             @endif
         </div>
 
         <!-- Remember Me -->
-        <flux:checkbox wire:model="remember" label="{{ __('Remember me') }}" />
+        <flux:checkbox wire:model="remember" label="Ingat saya" />
 
         <div class="flex items-center justify-end">
-            <flux:button variant="primary" type="submit" class="w-full">{{ __('Log in') }}</flux:button>
+            <flux:button variant="primary" type="submit" class="q-auth-submit w-full">Masuk ke akun</flux:button>
         </div>
     </form>
 
-    <div class="space-x-1 text-center text-sm text-zinc-600 dark:text-zinc-400">
-        Don't have an account?
-        <x-text-link href="{{ route('register') }}">Sign up</x-text-link>
+    <div class="q-auth-register space-x-1 text-sm">
+        Belum punya akun?
+        <x-text-link class="q-auth-link" href="{{ route('register') }}">Buat akun</x-text-link>
     </div>
 </div>

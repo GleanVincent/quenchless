@@ -2,6 +2,8 @@
 
 namespace App\Data;
 
+use App\Models\StoreProfile;
+
 /**
  * Sumber data produk dan divisi sementara berbasis array PHP.
  * Struktur metode dibuat menyerupai repository agar mudah diganti model Eloquent nantinya.
@@ -350,7 +352,8 @@ class ProductCatalog
 
     public static function whatsappUrl(?string $message = null): string
     {
-        $number = preg_replace('/\D+/', '', (string) config('quenchless.whatsapp.number', '6281234567890'));
+        $number = preg_replace('/\D+/', '', (string) StoreProfile::current()->whatsapp_number);
+        $number = $number ?: (string) config('quenchless.whatsapp.number', '6281234567890');
         $text = $message ?: (string) config('quenchless.whatsapp.default_message');
 
         return 'https://wa.me/'.$number.'?text='.rawurlencode($text);

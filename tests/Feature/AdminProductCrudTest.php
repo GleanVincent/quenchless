@@ -1,0 +1,157 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Product;
+use App\Models\User;
+use Database\Seeders\ProductSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class AdminProductCrudTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_can_view_product_list_and_forms(): void
+    {
+        $this->seed(ProductSeeder::class);
+        $this->actingAs($this->admin());
+
+        $this->get(route('admin.products.index'))
+            ->assertOk()
+            ->assertSee('Panel admin')
+            ->assertSee('Quenchless Custom Series S')
+            ->assertSee('Tambah produk')
+            ->assertSee('Ubah Quenchless Custom Series S');
+    }
+
+    public function test_admin_can_create_a_product(): void
+    {
+        Storage::fake('public');
+        $data = $this->validProductData();
+
+        $this->actingAs($this->admin())
+            ->post(route('admin.products.store'), $data)
+            ->assertRedirect(route('admin.products.index'));
+
+        $product = Product::query()->where('slug', 'studio-electric-guitar')->firstOrFail();
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'slug' => 'studio-electric-guitar',
+            'category_label' => 'Gitar',
+            'price' => 12500000,
+            'featured' => true,
+        ]);
+        Storage::disk('public')->assertExists($product->image);
+    }
+
+    public function test_admin_can_edit_a_product(): void
+    {
+        Storage::fake('public');
+        $product = Product::query()->create($this->validProductDataForModel());
+        $data = $this->validProductData();
+        $data['name'] = 'Studio Electric Guitar Updated';
+        $data['slug'] = 'studio-electric-guitar-updated';
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.products.update', $product), $data)
+            ->assertRedirect(route('admin.products.index'));
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'name' => 'Studio Electric Guitar Updated',
+            'slug' => 'studio-electric-guitar-updated',
+        ]);
+    }
+
+    public function test_admin_can_delete_a_product(): void
+    {
+        $product = Product::query()->create($this->validProductDataForModel());
+
+        $this->actingAs($this->admin())
+            ->delete(route('admin.products.destroy', $product))
+            ->assertRedirect(route('admin.products.index'));
+
+        $this->assertDatabaseMissing('products', ['id' => $product->id]);
+    }
+
+    public function test_admin_can_toggle_featured_status_from_the_product_card(): void
+    {
+        $data = $this->validProductDataForModel();
+        $data['featured'] = false;
+        $product = Product::query()->create($data);
+
+        $this->actingAs($this->admin())
+            ->patch(route('admin.products.featured', $product))
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'featured' => true,
+        ]);
+    }
+
+    public function test_customer_cannot_access_product_management(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.products.index'))
+            ->assertForbidden();
+    }
+
+    public function test_duplicate_slug_is_rejected(): void
+    {
+        Product::query()->create($this->validProductDataForModel());
+        $data = $this->validProductData();
+        $data['name'] = 'Another Product';
+
+        $this->actingAs($this->admin())
+            ->from(route('admin.products.index'))
+            ->post(route('admin.products.store'), $data)
+            ->assertSessionHasErrors('slug');
+    }
+
+    private function admin(): User
+    {
+        $user = User::factory()->create();
+        $user->forceFill(['role' => User::ROLE_ADMIN])->save();
+
+        return $user->fresh();
+    }
+
+    private function validProductData(): array
+    {
+        return [
+            'name' => 'Studio Electric Guitar',
+            'slug' => 'studio-electric-guitar',
+            'category' => 'gitar',
+            'subtitle' => 'Gitar Elektrik',
+            'price' => 12500000,
+            'stock' => 4,
+            'image' => new UploadedFile(
+                base_path('public/images/placeholders/product-electric-guitar.jpg'),
+                'product.jpg',
+                'image/jpeg',
+                null,
+                true
+            ),
+            'description' => 'Gitar elektrik untuk kebutuhan studio.',
+            'specs' => [
+                ['name' => 'Pickup', 'value' => 'Dual Alnico V'],
+            ],
+            'featured' => '1',
+        ];
+    }
+
+    private function validProductDataForModel(): array
+    {
+        $data = $this->validProductData();
+        $data['category_label'] = 'Gitar';
+        $data['specs'] = ['Pickup' => 'Dual Alnico V'];
+        $data['image'] = 'images/placeholders/product-electric-guitar.jpg';
+
+        return $data;
+    }
+}
