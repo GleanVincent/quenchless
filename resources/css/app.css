@@ -105,6 +105,45 @@ select:focus[data-flux-control] {
     mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 22%, rgba(0, 0, 0, 0.85) 78%, transparent 100%);
 }
 
+.storefront-theme .sf-hero-band-backlight {
+    background:
+        radial-gradient(ellipse 76% 50% at 50% 62%, rgba(232, 182, 102, 0.34) 0%, rgba(196, 128, 54, 0.16) 52%, transparent 82%),
+        radial-gradient(ellipse 88% 36% at 50% 78%, rgba(201, 142, 68, 0.24) 0%, transparent 78%);
+}
+
+.storefront-theme .sf-hero-band-silhouette {
+    left: 50%;
+    bottom: 8%;
+    width: clamp(720px, 94vw, 1360px);
+    max-width: 96%;
+    max-height: 76%;
+    height: auto;
+    transform: translateX(-50%);
+    object-fit: contain;
+    opacity: 0.94;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.72));
+}
+
+@media (max-width: 639px) {
+    .storefront-theme .sf-hero-band-backlight {
+        background:
+            radial-gradient(ellipse 88% 42% at 50% 48%, rgba(232, 182, 102, 0.38) 0%, rgba(196, 128, 54, 0.16) 54%, transparent 84%);
+    }
+
+    .storefront-theme .sf-hero-band-silhouette {
+        top: 49%;
+        bottom: auto;
+        left: 50%;
+        width: 98%;
+        max-width: 98%;
+        max-height: none;
+        height: auto;
+        transform: translate(-50%, -48%);
+        object-fit: contain;
+        opacity: 0.94;
+    }
+}
+
 .storefront-theme .sf-card {
     background: linear-gradient(180deg, rgba(26, 26, 31, 0.92) 0%, rgba(18, 18, 21, 0.96) 100%);
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -144,9 +183,31 @@ select:focus[data-flux-control] {
     transform: translateY(-2px);
 }
 
+html:has(.storefront-theme) {
+    scroll-padding-top: 76px;
+}
+
 .storefront-theme .sf-navbar {
-    background: linear-gradient(100deg, #0d0d0f 0%, #171513 50%, #0d0d0f 100%);
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 50;
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.42) 0%, rgba(10, 10, 12, 0) 100%);
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+.storefront-theme .sf-navbar.is-scrolled,
+.storefront-theme .sf-navbar.is-menu-open {
+    background: linear-gradient(100deg, rgba(13, 13, 15, 0.94) 0%, rgba(23, 21, 19, 0.94) 50%, rgba(13, 13, 15, 0.94) 100%);
     border-color: rgba(201, 160, 92, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.85);
 }
 
 .sf-navbar > div {
@@ -200,7 +261,7 @@ select:focus[data-flux-control] {
     width: 100%;
     max-width: none;
     margin: 0;
-    overflow: hidden;
+    overflow-x: clip;
     border: 0;
     border-radius: 0;
     background: #0E0E10;
@@ -452,15 +513,19 @@ select:focus[data-flux-control] {
 
     .storefront-theme .sf-hero-title h1 {
         width: 100%;
+        padding-top: 0.06em;
+        padding-bottom: 0.24em;
+        margin-bottom: -0.24em;
         font-size: clamp(3.5rem, 10.8vw, 9.75rem);
         font-family: 'Bodoni Moda', 'Playfair Display', ui-serif, Georgia, serif;
         letter-spacing: -0.025em;
         text-align: center;
-        background: linear-gradient(180deg, #fff 5%, #fff9ec 68%, #d2ad73 100%);
+        background: linear-gradient(180deg, #fff 8%, #fff9ec 58%, #d2ad73 82%, #c49852 100%);
         background-clip: text;
+        -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         -webkit-text-stroke: 0.35px rgba(201, 160, 92, 0.7);
-        line-height: 0.86;
+        line-height: 0.94;
     }
 
     .sf-hero-guitar {
@@ -814,8 +879,189 @@ select:focus[data-flux-control] {
 }
 
 @media (max-width: 639px) {
+    .sf-navbar > div {
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .sf-navbar a.group {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .sf-navbar a.group > span:first-child {
+        font-size: 16px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+    }
+
+    .sf-navbar a.group > span:last-child {
+        margin-top: 2px;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        white-space: nowrap;
+    }
+
+    .sf-navbar > div > div:last-child {
+        gap: 4px;
+    }
+
+    .sf-navbar > div > div:last-child a {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sf-hero-content {
+        min-height: clamp(430px, 118vw, 520px);
+        padding: 72px 16px 28px;
+        justify-content: space-between;
+    }
+
+    .sf-hero-content::before {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+            radial-gradient(ellipse at 70% 26%, rgba(216, 168, 96, 0.22), transparent 38%),
+            radial-gradient(ellipse at 30% 20%, rgba(201, 160, 92, 0.12), transparent 40%);
+        content: "";
+        pointer-events: none;
+        animation: sf-stage-glow 9s ease-in-out infinite alternate;
+    }
+
+    .sf-hero-title {
+        position: relative;
+        width: 100%;
+        min-height: 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin: 0;
+        padding: clamp(3.6rem, 16vw, 5.2rem) 0 clamp(3.4rem, 15vw, 5rem);
+    }
+
+    .storefront-theme .sf-hero-title h1 {
+        width: 100%;
+        max-width: 100%;
+        padding-top: 0.06em;
+        padding-bottom: 0.24em;
+        margin-bottom: -0.24em;
+        font-family: 'Bodoni Moda', 'Playfair Display', ui-serif, Georgia, serif;
+        font-size: clamp(2.2rem, 11.4vw, 4.1rem);
+        letter-spacing: -0.025em;
+        line-height: 0.94;
+        white-space: nowrap;
+        text-align: center;
+        background: linear-gradient(180deg, #fff 8%, #fff9ec 58%, #d2ad73 82%, #c49852 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.35px rgba(201, 160, 92, 0.7);
+    }
+
+    .sf-hero-guitar {
+        position: absolute;
+        top: 50%;
+        right: 17%;
+        height: clamp(160px, 45vw, 260px);
+        margin: 0;
+        transform: translateY(-48%);
+        z-index: 20;
+        pointer-events: none;
+    }
+
     .sf-hero-guitar img {
-        height: 18rem;
+        z-index: 1;
+        width: auto;
+        height: 100%;
+        max-height: none;
+        rotate: 5deg;
+        animation: sf-guitar-float 5s ease-in-out infinite;
+    }
+
+    .sf-guitar-stand {
+        bottom: -3%;
+        left: 50%;
+        z-index: 0;
+        width: 125%;
+        height: 22%;
+        overflow: visible;
+        transform: translateX(-50%);
+    }
+
+    .sf-hero-actions {
+        margin-top: 0;
+        gap: 14px;
+    }
+
+    .sf-hero-actions > div:first-child {
+        gap: 10px;
+    }
+
+    .sf-hero-actions .sf-btn-gold,
+    .sf-hero-actions .sf-btn-outline {
+        padding: 10px 18px;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+    }
+
+    .sf-hero-actions > div:last-child {
+        border-left: 1px solid rgba(201, 160, 92, 0.85);
+        padding-left: 14px;
+    }
+
+    .sf-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .sf-product-card {
+        min-width: 0;
+        padding: 9px;
+        border-radius: 10px;
+    }
+
+    .sf-product-card > a > div:first-child {
+        margin-bottom: 6px;
+        aspect-ratio: 1;
+        border-radius: 6px;
+    }
+
+    .sf-product-card > a > div:last-child {
+        gap: 6px;
+        padding: 0 1px 1px;
+    }
+
+    .sf-product-card h3 {
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 14px;
+        line-height: 1.3;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .sf-product-card > a > div:last-child > div > p {
+        font-size: 11px;
+        line-height: 1.25;
+    }
+
+    .sf-product-card > a > div:last-child > p {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .sf-product-card > button {
+        top: 6px;
+        right: 6px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .sf-product-card > button svg {
+        width: 15px;
+        height: 15px;
     }
 }
 
@@ -839,6 +1085,7 @@ select:focus[data-flux-control] {
         animation: none;
     }
 
+    .storefront-theme .sf-navbar,
     .storefront-theme .sf-card,
     .storefront-theme .sf-btn-gold,
     .storefront-theme .sf-btn-outline,

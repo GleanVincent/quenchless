@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::get('/', [StorefrontController::class, 'home'])->name('home');
+Route::get('/katalog', [StorefrontController::class, 'catalog'])->name('catalog');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

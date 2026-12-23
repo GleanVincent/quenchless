@@ -4,7 +4,7 @@ return [
     'name' => 'Quenchless Music',
     'wordmark' => 'QUENCHLESS',
     'subtitle' => 'MUSIC GROUP',
-    'established_year' => 1996,
+    'established_year' => 2013,
     'profile_year' => 2026,
 
     'whatsapp' => [
@@ -16,7 +16,7 @@ return [
 
     'showroom' => [
         'address' => 'Jl. Plamboyan 1, Sako Baru, Kec. Sako, Kota Palembang, Sumatera Selatan 30961',
-        'hours' => 'Senin – Minggu, 10.00 – 21.00 WIB',
+        'hours' => 'Senin – Minggu, 08.00 – 22.00 WIB',
         'email' => 'halo@quenchlessmusic.id',
     ],
 ];

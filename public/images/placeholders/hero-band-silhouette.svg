@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <!-- Warm golden-amber stage curtain backlight (harmonized with Quenchless #0E0E10 & #C9A05C) -->
+    <radialGradient id="stageBackGlow" cx="50%" cy="74%" r="72%" fx="50%" fy="78%">
+      <stop offset="0%" stop-color="#E8B767" stop-opacity="0.76"/>
+      <stop offset="38%" stop-color="#BE722C" stop-opacity="0.54"/>
+      <stop offset="74%" stop-color="#763216" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0E0E10" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="centerHorizonGlow" cx="50%" cy="78%" r="56%">
+      <stop offset="0%" stop-color="#FFE0A3" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#C9873B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0E0E10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pleated theater curtain folds -->
+    <linearGradient id="curtainFolds" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A0A0C" stop-opacity="0.45"/>
+      <stop offset="5%" stop-color="#C9883C" stop-opacity="0.14"/>
+      <stop offset="10%" stop-color="#0A0A0C" stop-opacity="0.38"/>
+      <stop offset="16%" stop-color="#DFAA5B" stop-opacity="0.18"/>
+      <stop offset="22%" stop-color="#0A0A0C" stop-opacity="0.32"/>
+      <stop offset="29%" stop-color="#E6B56A" stop-opacity="0.22"/>
+      <stop offset="35%" stop-color="#0A0A0C" stop-opacity="0.26"/>
+      <stop offset="42%" stop-color="#F0C47B" stop-opacity="0.26"/>
+      <stop offset="48%" stop-color="#0A0A0C" stop-opacity="0.20"/>
+      <stop offset="54%" stop-color="#F0C47B" stop-opacity="0.26"/>
+      <stop offset="61%" stop-color="#0A0A0C" stop-opacity="0.26"/>
+      <stop offset="68%" stop-color="#E6B56A" stop-opacity="0.22"/>
+      <stop offset="75%" stop-color="#0A0A0C" stop-opacity="0.32"/>
+      <stop offset="82%" stop-color="#DFAA5B" stop-opacity="0.18"/>
+      <stop offset="89%" stop-color="#0A0A0C" stop-opacity="0.38"/>
+      <stop offset="95%" stop-color="#C9883C" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Vertical fade mask for curtain folds -->
+    <linearGradient id="curtainFadeMask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000"/>
+      <stop offset="28%" stop-color="#666"/>
+      <stop offset="76%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+    <mask id="drapeMask">
+      <rect width="1440" height="480" fill="url(#curtainFadeMask)"/>
+    </mask>
+
+    <!-- Warm acoustic guitar spruce front glow (like the reference photo) -->
+    <linearGradient id="acousticWoodGlow" x1="1115" y1="355" x2="1175" y2="445" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7D4C22" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#533015" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#1E1108" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Stage edge rim light -->
+    <linearGradient id="stageEdgeRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A05C" stop-opacity="0.05"/>
+      <stop offset="22%" stop-color="#E5B96F" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#FFF0CC" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="#E5B96F" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#C9A05C" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <!-- Floor reflection gradient -->
+    <linearGradient id="floorGlow" x1="0" y1="490" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.92"/>
+      <stop offset="32%" stop-color="#120E0B" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#7D4A1D" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#C98A42" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- 1. BACKLIT CURTAIN ATMOSPHERE -->
+  <rect x="0" y="0" width="1440" height="476" fill="url(#stageBackGlow)"/>
+  <rect x="0" y="0" width="1440" height="476" fill="url(#curtainFolds)" mask="url(#drapeMask)"/>
+  <ellipse cx="720" cy="445" rx="640" ry="165" fill="url(#centerHorizonGlow)"/>
+
+  <!-- 2. COMPLETE BAND SETUP SILHOUETTE (stage floor baseline y = 472) -->
+  <g id="band-setup">
+
+    <!-- A. FAR LEFT: ELECTRIC GUITAR ON A-FRAME STAND (x ≈ 148) -->
+    <g id="electric-guitar-left">
+      <!-- Stand legs -->
+      <path d="M108 472 L134 420 M190 472 L164 420 M122 456 L176 456" stroke="#070709" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Headstock (angled Strat-style silhouette + 6 tuners) -->
+      <path d="M148 258 C154 249 167 251 169 261 C171 270 163 280 158 292 L146 292 C145 280 144 265 148 258 Z" fill="#070709"/>
+      <g fill="#070709">
+        <circle cx="144" cy="262" r="2.3"/>
+        <circle cx="143.5" cy="267" r="2.3"/>
+        <circle cx="143" cy="272" r="2.3"/>
+        <circle cx="142.5" cy="277" r="2.3"/>
+        <circle cx="142.5" cy="282" r="2.3"/>
+        <circle cx="142.5" cy="287" r="2.1"/>
+      </g>
+      <!-- Neck -->
+      <rect x="146.5" y="291" width="11.5" height="82" rx="1.5" fill="#070709"/>
+      <!-- Double-cutaway electric body -->
+      <path d="M145 368 C134 358 122 369 120 385 C118 398 124 410 116 426 C106 445 112 465 134 468 C153 470 173 468 184 456 C195 444 191 420 182 405 C177 396 181 384 176 374 C171 364 162 365 158 375 C155 379 148 379 145 368 Z" fill="#070709"/>
+      <!-- Subtle warm rim highlight on inner edge -->
+      <path d="M176 374 C181 384 177 396 182 405 C191 420 195 444 184 456" stroke="#DFBA78" stroke-opacity="0.3" stroke-width="1.3" fill="none"/>
+    </g>
+
+    <!-- B. MID-LEFT: BOOM MICROPHONE STAND (x ≈ 278) -->
+    <g id="mic-stand-left">
+      <!-- Tripod base -->
+      <path d="M278 446 L236 472 M278 446 L320 472 M278 446 L278 473" stroke="#070709" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Vertical shaft -->
+      <line x1="278" y1="242" x2="278" y2="454" stroke="#070709" stroke-width="5" stroke-linecap="round"/>
+      <rect x="272" y="346" width="12" height="10" rx="2" fill="#070709"/>
+      <!-- Boom clutch & angled boom arm -->
+      <circle cx="278" cy="242" r="5" fill="#070709"/>
+      <line x1="244" y1="262" x2="394" y2="190" stroke="#070709" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Mic clip & cardioid microphone angled toward center -->
+      <path d="M391 189 L404 202 L416 218 C419 222 414 228 409 225 L395 210 L388 196 Z" fill="#070709"/>
+      <ellipse cx="412" cy="220" rx="6.5" ry="5" transform="rotate(42 412 220)" fill="#070709"/>
+      <!-- Delicate draped mic cable -->
+      <path d="M396 196 C380 218 338 228 282 260 C274 282 282 350 278 448" stroke="#070709" stroke-width="1.6" fill="none"/>
+    </g>
+
+    <!-- C. CENTER: FULL 5-PIECE ACOUSTIC DRUM KIT & CYMBALS -->
+    <g id="drum-kit">
+      <!-- Left Crash Cymbal & Tripod Stand -->
+      <g id="cymbal-left">
+        <!-- Tripod base -->
+        <path d="M402 430 L352 472 M402 430 L452 472 M402 430 L402 473" stroke="#070709" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M376 452 L402 444 L428 452" stroke="#070709" stroke-width="2.5"/>
+        <!-- Main vertical tube + boom arm -->
+        <line x1="402" y1="312" x2="402" y2="438" stroke="#070709" stroke-width="5"/>
+        <line x1="364" y1="328" x2="490" y2="280" stroke="#070709" stroke-width="4" stroke-linecap="round"/>
+        <line x1="488" y1="268" x2="492" y2="288" stroke="#070709" stroke-width="4"/>
+        <!-- Tilted Crash Cymbal -->
+        <g transform="rotate(-8 490 278)">
+          <ellipse cx="490" cy="278" rx="88" ry="14" fill="#070709"/>
+          <ellipse cx="490" cy="272" rx="18" ry="5.5" fill="#070709"/>
+          <!-- Rim catch light -->
+          <path d="M408 275 Q490 263 572 275" stroke="#E8C27C" stroke-opacity="0.32" stroke-width="1.4" fill="none"/>
+        </g>
+      </g>
+
+      <!-- Floor Tom (left of kick drum) -->
+      <g id="floor-tom">
+        <!-- Legs -->
+        <line x1="464" y1="418" x2="454" y2="472" stroke="#070709" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="546" y1="418" x2="554" y2="472" stroke="#070709" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="504" y1="422" x2="504" y2="470" stroke="#070709" stroke-width="3.8" stroke-linecap="round"/>
+        <!-- Shell -->
+        <path d="M454 338 L558 342 L552 426 C532 434 476 434 456 424 Z" fill="#070709"/>
+        <ellipse cx="506" cy="340" rx="52" ry="8" fill="#111012" stroke="#DFBA78" stroke-opacity="0.24" stroke-width="1.2"/>
+        <!-- Side lugs silhouette -->
+        <rect x="449" y="348" width="6" height="10" rx="1.5" fill="#070709"/>
+        <rect x="448" y="402" width="6" height="10" rx="1.5" fill="#070709"/>
+      </g>
+
+      <!-- Left & Right Rack Toms mounted above Kick Drum -->
+      <g id="rack-toms">
+        <!-- Mounting hardware posts -->
+        <line x1="650" y1="322" x2="660" y2="365" stroke="#070709" stroke-width="6"/>
+        <line x1="704" y1="316" x2="692" y2="365" stroke="#070709" stroke-width="6"/>
+        <!-- Small overhead tom mic peeking up -->
+        <path d="M710 278 L714 294" stroke="#070709" stroke-width="5" stroke-linecap="round"/>
+        <!-- Left Rack Tom -->
+        <g transform="rotate(-4 624 328)">
+          <rect x="582" y="302" width="76" height="54" rx="5" fill="#070709"/>
+          <ellipse cx="620" cy="303" rx="38" ry="6.5" fill="#121114" stroke="#DFBA78" stroke-opacity="0.22" stroke-width="1"/>
+          <ellipse cx="620" cy="355" rx="38" ry="6" fill="#070709"/>
+        </g>
+        <!-- Right Rack Tom -->
+        <g transform="rotate(4 726 322)">
+          <rect x="684" y="294" width="84" height="60" rx="5" fill="#070709"/>
+          <ellipse cx="726" cy="295" rx="42" ry="7" fill="#121114" stroke="#DFBA78" stroke-opacity="0.22" stroke-width="1"/>
+          <ellipse cx="726" cy="353" rx="42" ry="6.5" fill="#070709"/>
+        </g>
+      </g>
+
+      <!-- Snare Drum & Stand (tucked right of kick) -->
+      <g id="snare-drum">
+        <line x1="782" y1="382" x2="782" y2="444" stroke="#070709" stroke-width="5"/>
+        <path d="M782 436 L748 472 M782 436 L814 472" stroke="#070709" stroke-width="4" stroke-linecap="round"/>
+        <path d="M764 388 L782 404 L802 388" stroke="#070709" stroke-width="3.5" fill="none"/>
+        <rect x="738" y="358" width="88" height="28" rx="4" fill="#070709"/>
+        <ellipse cx="782" cy="359" rx="44" ry="6" fill="#121114" stroke="#DFBA78" stroke-opacity="0.2" stroke-width="1"/>
+      </g>
+
+      <!-- Right Hi-Hat Stand & Crash/Ride Cymbal -->
+      <g id="cymbals-right">
+        <!-- Tall Right Cymbal Stand -->
+        <path d="M892 424 L844 472 M892 424 L942 472 M892 424 L892 473" stroke="#070709" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M866 450 L892 440 L918 450" stroke="#070709" stroke-width="2.5"/>
+        <line x1="892" y1="262" x2="892" y2="432" stroke="#070709" stroke-width="5"/>
+        <line x1="824" y1="264" x2="892" y2="294" stroke="#070709" stroke-width="3.8" stroke-linecap="round"/>
+        <!-- Upper Right Crash/Ride Cymbal -->
+        <g transform="rotate(8 828 258)">
+          <ellipse cx="828" cy="258" rx="76" ry="12" fill="#070709"/>
+          <ellipse cx="828" cy="253" rx="16" ry="4.8" fill="#070709"/>
+          <path d="M758 255 Q828 245 898 255" stroke="#E8C27C" stroke-opacity="0.34" stroke-width="1.3" fill="none"/>
+        </g>
+
+        <!-- Hi-Hat Stand -->
+        <path d="M852 434 L818 472 M852 434 L886 472" stroke="#070709" stroke-width="4" stroke-linecap="round"/>
+        <line x1="852" y1="274" x2="852" y2="444" stroke="#070709" stroke-width="3.8"/>
+        <line x1="852" y1="274" x2="852" y2="306" stroke="#070709" stroke-width="2"/>
+        <!-- Hi-Hat Cymbal Pair -->
+        <ellipse cx="852" cy="312" rx="54" ry="7.5" fill="#070709"/>
+        <ellipse cx="852" cy="318" rx="54" ry="6.5" fill="#070709"/>
+        <path d="M802 310 Q852 303 902 310" stroke="#E8C27C" stroke-opacity="0.28" stroke-width="1.1" fill="none"/>
+      </g>
+
+      <!-- Center Bass / Kick Drum (foreground centerpiece of the kit) -->
+      <g id="kick-drum">
+        <!-- Kick drum spurs -->
+        <line x1="596" y1="436" x2="574" y2="472" stroke="#070709" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="744" y1="436" x2="768" y2="472" stroke="#070709" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Kick drum shell & resonant head -->
+        <circle cx="670" cy="408" r="76" fill="#060608"/>
+        <circle cx="670" cy="408" r="73" stroke="#1E1813" stroke-width="3.5"/>
+        <!-- Subtle golden top rim catch-light -->
+        <path d="M608 366 A76 76 0 0 1 732 366" stroke="#DFBA78" stroke-opacity="0.34" stroke-width="1.6" fill="none"/>
+        <!-- Resonant head port hole catching faint warm backlight (like the photo) -->
+        <circle cx="712" cy="434" r="14" fill="#6E3B18" fill-opacity="0.48" stroke="#040406" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- D. MID-RIGHT: SECOND BOOM MICROPHONE STAND (x ≈ 1018) -->
+    <g id="mic-stand-right">
+      <path d="M1018 446 L976 472 M1018 446 L1060 472 M1018 446 L1018 473" stroke="#070709" stroke-width="4.2" stroke-linecap="round"/>
+      <line x1="1018" y1="238" x2="1018" y2="454" stroke="#070709" stroke-width="5" stroke-linecap="round"/>
+      <rect x="1012" y="346" width="12" height="10" rx="2" fill="#070709"/>
+      <circle cx="1018" cy="238" r="5" fill="#070709"/>
+      <line x1="1052" y1="258" x2="906" y2="188" stroke="#070709" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Microphone angled down-left -->
+      <path d="M909 187 L896 200 L884 216 C881 220 886 226 891 223 L905 208 L912 194 Z" fill="#070709"/>
+      <ellipse cx="888" cy="218" rx="6.5" ry="5" transform="rotate(-42 888 218)" fill="#070709"/>
+      <!-- Draped mic cable -->
+      <path d="M904 194 C922 216 962 226 1014 258 C1022 284 1014 352 1018 448" stroke="#070709" stroke-width="1.6" fill="none"/>
+    </g>
+
+    <!-- E. RIGHT: ACOUSTIC CUTAWAY GUITAR ON STAND (x ≈ 1148) -->
+    <g id="acoustic-guitar-right">
+      <!-- Stand legs -->
+      <path d="M1110 472 L1132 426 M1188 472 L1166 426 M1124 456 L1174 456" stroke="#070709" stroke-width="5.2" stroke-linecap="round"/>
+      <!-- Acoustic 3+3 Headstock -->
+      <path d="M1138 256 H1158 L1155 288 H1141 Z" fill="#070709"/>
+      <g fill="#070709">
+        <circle cx="1135" cy="263" r="2.2"/>
+        <circle cx="1135" cy="271" r="2.2"/>
+        <circle cx="1135" cy="279" r="2.2"/>
+        <circle cx="1161" cy="263" r="2.2"/>
+        <circle cx="1161" cy="271" r="2.2"/>
+        <circle cx="1161" cy="279" r="2.2"/>
+      </g>
+      <!-- Neck -->
+      <rect x="1142.5" y="287" width="11" height="74" fill="#070709"/>
+      <!-- Cutaway Dreadnought Acoustic Body (warm front catch-light like photo) -->
+      <path d="M1141 358 C1126 361 1118 377 1121 392 C1123 402 1116 412 1110 426 C1104 446 1115 466 1142 468 C1154 469 1166 468 1178 464 C1194 458 1196 436 1188 420 C1183 410 1177 402 1179 392 C1181 384 1174 374 1166 376 C1161 378 1158 372 1155 358 Z" fill="url(#acousticWoodGlow)" stroke="#070709" stroke-width="4.5"/>
+      <!-- Soundhole, pickguard & bridge -->
+      <circle cx="1148" cy="396" r="13.5" fill="#060608"/>
+      <path d="M1160 392 C1171 399 1171 416 1161 421 C1154 414 1155 400 1160 392 Z" fill="#09080A"/>
+      <rect x="1134" y="432" width="28" height="6" rx="1.5" fill="#060608"/>
+    </g>
+
+    <!-- F. FAR RIGHT: KEYBOARD / STAGE PIANO ON X-STAND (x ≈ 1245..1440) -->
+    <g id="keyboard-right">
+      <!-- Double-braced X-stand -->
+      <path d="M1282 356 L1384 472 M1382 356 L1280 472" stroke="#070709" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1294 356 L1396 472 M1394 356 L1292 472" stroke="#070709" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="1264" y1="471" x2="1412" y2="471" stroke="#070709" stroke-width="6" stroke-linecap="round"/>
+      <!-- Keyboard chassis -->
+      <path d="M1240 338 L1440 332 L1440 362 L1244 360 Z" fill="#070709"/>
+      <!-- Lit white keys catching stage glow (iconic detail from photo) -->
+      <path d="M1248 339 L1440 334 L1440 344 L1248 347 Z" fill="#F2E4C8" fill-opacity="0.88"/>
+      <!-- Subtle black key ticks -->
+      <g fill="#0A0A0D">
+        <rect x="1262" y="338" width="4" height="5"/>
+        <rect x="1272" y="338" width="4" height="5"/>
+        <rect x="1288" y="337.5" width="4" height="5"/>
+        <rect x="1298" y="337.5" width="4" height="5"/>
+        <rect x="1308" y="337" width="4" height="5"/>
+        <rect x="1324" y="336.5" width="4" height="5"/>
+        <rect x="1334" y="336.5" width="4" height="5"/>
+        <rect x="1350" y="336" width="4" height="5"/>
+        <rect x="1360" y="336" width="4" height="5"/>
+        <rect x="1370" y="335.5" width="4" height="5"/>
+        <rect x="1386" y="335" width="4" height="5"/>
+        <rect x="1396" y="335" width="4" height="5"/>
+        <rect x="1412" y="334.5" width="4" height="5"/>
+        <rect x="1422" y="334.5" width="4" height="5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 3. STAGE RISER EDGE & GLOSSY FLOOR REFLECTION -->
+  <rect x="0" y="472" width="1440" height="44" fill="#060608" fill-opacity="0.92"/>
+  <line x1="0" y1="472.5" x2="1440" y2="472.5" stroke="url(#stageEdgeRim)" stroke-width="2"/>
+
+  <!-- Soft blurred warm stage-floor reflection (echoing bottom of photo) -->
+  <rect x="0" y="516" width="1440" height="104" fill="url(#floorGlow)"/>
+  <g filter="url(#softBlur)" opacity="0.52">
+    <ellipse cx="420" cy="576" rx="180" ry="26" fill="#C97E36"/>
+    <ellipse cx="720" cy="582" rx="260" ry="30" fill="#DF9C4C"/>
+    <ellipse cx="1060" cy="576" rx="190" ry="26" fill="#B56C2C"/>
+    <!-- Dark mirrored instrument reflection streaks -->
+    <rect x="132" y="534" width="38" height="72" fill="#060608" fill-opacity="0.72"/>
+    <rect x="598" y="532" width="144" height="78" fill="#060608" fill-opacity="0.78"/>
+    <rect x="1126" y="534" width="46" height="72" fill="#060608" fill-opacity="0.68"/>
+    <rect x="1280" y="534" width="90" height="72" fill="#060608" fill-opacity="0.72"/>
+  </g>
+</svg>

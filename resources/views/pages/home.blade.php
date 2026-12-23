@@ -9,41 +9,38 @@
                 src="{{ asset('images/placeholders/hero-stage-bg.jpg') }}"
                 alt=""
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-100 brightness-110"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90 brightness-110"
                 fetchpriority="high"
                 decoding="async"
             >
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E0E10]/35 via-[#0E0E10]/10 to-[#0E0E10]/55" aria-hidden="true"></div>
-            <div class="sf-hero-waveform pointer-events-none absolute inset-x-0 top-[52%] h-24 -translate-y-1/2 opacity-30" aria-hidden="true"></div>
+            <!-- Backlight Hangat & Siluet Fotografis Setup Band Asli -->
+            <div class="sf-hero-band-backlight pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            <picture class="pointer-events-none">
+                <source media="(min-width: 640px)" srcset="{{ asset('images/placeholders/hero-band-silhouette-wide.png') }}">
+                <img
+                    src="{{ asset('images/placeholders/hero-band-silhouette-mobile.png') }}"
+                    alt=""
+                    aria-hidden="true"
+                    class="sf-hero-band-silhouette pointer-events-none absolute"
+                    width="1280"
+                    height="406"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </picture>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E0E10]/35 via-transparent to-[#0E0E10]/50" aria-hidden="true"></div>
+            <div class="sf-hero-waveform pointer-events-none absolute inset-x-0 top-[52%] h-24 -translate-y-1/2 opacity-20" aria-hidden="true"></div>
 
             <div class="sf-hero-content relative flex flex-col justify-between px-5 pt-12 pb-10 sm:px-8 sm:pt-14 sm:pb-12">
                 
 
-                <!-- Tipografi besar dengan gitar di depan sisi kanan wordmark -->
+                <!-- Tipografi besar di depan siluet setup band panggung -->
                 <div class="sf-hero-title relative my-8 flex flex-col items-center justify-center gap-4 sm:my-10 sm:gap-6 md:my-14">
                     <h1
                         class="font-serif-display relative z-10 w-full text-center font-bold tracking-[0.01em] text-white select-none text-[clamp(3.1rem,13vw,10.25rem)] leading-[0.88] drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
                     >
                         {{ config('quenchless.wordmark') }}
                     </h1>
-
-                    <!-- Gitar Studio Cutout Transparan Overlap -->
-                    <div class="sf-hero-guitar relative z-20 flex justify-center">
-                        <div class="pointer-events-none absolute bottom-1 left-1/2 h-8 w-44 -translate-x-1/2 rounded-full bg-[#C9A05C]/25 blur-xl" aria-hidden="true"></div>
-                        <svg class="sf-guitar-stand pointer-events-none absolute" viewBox="0 0 120 90" fill="none" aria-hidden="true">
-                            <path d="M60 4v40M60 44L21 84M60 44l39 40M14 85h92M34 47c2 10 12 15 26 15s24-5 26-15" stroke="#171719" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M20 84h80" stroke="#5B4A35" stroke-width="2" stroke-linecap="round" />
-                        </svg>
-                        <img
-                            src="{{ asset('images/placeholders/hero-guitar.png') }}"
-                            alt="Gitar elektrik studio Quenchless Music"
-                            class="relative h-72 w-auto object-contain drop-shadow-[0_26px_38px_rgba(0,0,0,0.92)] sm:h-88 md:h-[410px] lg:h-[490px]"
-                            width="345"
-                            height="1046"
-                            fetchpriority="high"
-                            decoding="async"
-                        >
-                    </div>
                 </div>
 
                 <!-- Baris Bawah Hero: Tombol CTA & Penanda Tahun -->

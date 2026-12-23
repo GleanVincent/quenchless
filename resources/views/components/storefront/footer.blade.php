@@ -41,7 +41,7 @@
                         <a href="{{ $homeUrl }}#filosofi" class="transition hover:text-white">Filosofi Kami</a>
                     </li>
                     <li>
-                        <a href="{{ $catalogUrl }}" class="transition hover:text-white">Koleksi Unggulan</a>
+                        <a href="{{ $catalogUrl }}" class="transition hover:text-white">Katalog</a>
                     </li>
                 </ul>
             </div>

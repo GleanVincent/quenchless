@@ -25,21 +25,40 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.getElementById('sf-navbar');
             const toggleButton = document.getElementById('sf-mobile-menu-toggle');
             const mobileDrawer = document.getElementById('sf-mobile-menu');
             const openIcon = document.getElementById('sf-menu-open-icon');
             const closeIcon = document.getElementById('sf-menu-close-icon');
 
-            if (toggleButton && mobileDrawer) {
-                const setDrawerState = function (isOpen) {
-                    toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                    mobileDrawer.classList.toggle('hidden', !isOpen);
-                    if (openIcon && closeIcon) {
-                        openIcon.classList.toggle('hidden', isOpen);
-                        closeIcon.classList.toggle('hidden', !isOpen);
-                    }
+            const setDrawerState = function (isOpen) {
+                if (!toggleButton || !mobileDrawer) {
+                    return;
+                }
+                toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                mobileDrawer.classList.toggle('hidden', !isOpen);
+                if (navbar) {
+                    navbar.classList.toggle('is-menu-open', isOpen);
+                }
+                if (openIcon && closeIcon) {
+                    openIcon.classList.toggle('hidden', isOpen);
+                    closeIcon.classList.toggle('hidden', !isOpen);
+                }
+            };
+
+            if (navbar) {
+                const updateNavbarState = function () {
+                    navbar.classList.toggle('is-scrolled', window.scrollY > 40);
                 };
 
+                updateNavbarState();
+                requestAnimationFrame(updateNavbarState);
+                window.addEventListener('load', updateNavbarState);
+                window.addEventListener('hashchange', updateNavbarState);
+                window.addEventListener('scroll', updateNavbarState, { passive: true });
+            }
+
+            if (toggleButton && mobileDrawer) {
                 toggleButton.addEventListener('click', function () {
                     const isCurrentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
                     setDrawerState(!isCurrentlyOpen);

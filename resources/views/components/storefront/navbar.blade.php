@@ -4,7 +4,7 @@
     $whatsappUrl = \App\Data\ProductCatalog::whatsappUrl();
 @endphp
 
-<header class="sf-navbar relative z-50 border-b border-white/[0.09] bg-[#111113]/95 backdrop-blur-md">
+<header id="sf-navbar" class="sf-navbar fixed top-0 right-0 left-0 z-50 border-b border-transparent">
     <div class="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         <!-- Tengah: Menu Desktop / Hamburger HP -->
         <div class="flex items-center">
@@ -13,7 +13,7 @@
                     Tentang Kami
                 </a>
                 <a href="{{ $catalogUrl }}" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
-                    Produk
+                    Katalog
                 </a>
                 <a href="{{ $homeUrl }}#koleksi" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
                     Portfolio
@@ -54,8 +54,8 @@
         <div class="flex items-center justify-end gap-3 sm:gap-4">
             <a
                 href="{{ $catalogUrl }}"
-                aria-label="Cari produk"
-                title="Lihat Koleksi"
+                aria-label="Cari katalog"
+                title="Lihat Katalog"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/5 hover:text-[#C9A05C]"
             >
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -98,7 +98,7 @@
                 Tentang Kami
             </a>
             <a href="{{ $catalogUrl }}" class="rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
-                Produk &amp; Koleksi
+                Katalog
             </a>
             <a href="{{ $homeUrl }}#koleksi" class="rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
                 Portfolio
