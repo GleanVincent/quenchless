@@ -3,7 +3,7 @@
         <header class="flex flex-wrap items-end justify-between gap-4">
             <div>
                 <a href="{{ route('admin.dashboard') }}"
-                    class="text-sm text-neutral-500 hover:text-amber-600 dark:text-neutral-400 dark:hover:text-amber-300">Admin
+                    class="text-sm text-neutral-500 hover:text-amber-600 dark:text-neutral-400 dark:hover:text-amber-300">Profil toko
                     /</a>
                 <h1 class="mt-2 text-2xl font-semibold text-neutral-900 dark:text-white">Produk</h1>
                 <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Kelola seluruh produk yang tampil di
@@ -21,7 +21,7 @@
         <form action="{{ route('admin.products.index') }}" method="GET" class="flex flex-wrap gap-3">
             <label class="sr-only" for="product-search">Cari produk</label>
             <input id="product-search" name="q" value="{{ $search }}" type="search"
-                placeholder="Cari nama, slug, atau kategori"
+                placeholder="Cari nama atau kategori"
                 class="min-h-10 w-full max-w-md rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white dark:placeholder:text-neutral-500">
             <button type="submit"
                 class="min-h-10 rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800">Cari</button>
@@ -87,7 +87,6 @@
                                 <div class="min-w-0">
                                     <h2 class="truncate font-semibold text-neutral-900 dark:text-white">{{ $product->name }}
                                     </h2>
-                                    <p class="mt-0.5 truncate text-xs text-neutral-500">{{ $product->slug }}</p>
                                 </div>
                                 @if ($product->featured)
                                     <span

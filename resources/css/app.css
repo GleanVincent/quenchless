@@ -464,7 +464,7 @@ html:has(.storefront-theme) {
         gap: 7px;
     }
 
-    .sf-navbar>div>div:last-child a {
+    .sf-navbar>div>div:last-child>a {
         width: 30px;
         height: 30px;
     }
@@ -906,7 +906,7 @@ html:has(.storefront-theme) {
         gap: 4px;
     }
 
-    .sf-navbar>div>div:last-child a {
+    .sf-navbar>div>div:last-child>a {
         width: 32px;
         height: 32px;
     }

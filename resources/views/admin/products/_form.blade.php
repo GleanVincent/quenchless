@@ -32,16 +32,6 @@
             <p class="mt-1 text-xs text-red-600">{{ $errors->first('name') }}</p> @endif
         </div>
         <div>
-            <label for="{{ $formId }}-slug"
-                class="mb-1.5 block text-sm font-medium text-neutral-800 dark:text-neutral-200">Slug
-                URL</label>
-            <input id="{{ $formId }}-slug" name="slug" value="{{ $value('slug', $product->slug) }}" required
-                maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*"
-                class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white">
-            @if ($formState && $errors->has('slug'))
-            <p class="mt-1 text-xs text-red-600">{{ $errors->first('slug') }}</p> @endif
-        </div>
-        <div>
             <label for="{{ $formId }}-category"
                 class="mb-1.5 block text-sm font-medium text-neutral-800 dark:text-neutral-200">Kategori</label>
             <select id="{{ $formId }}-category" name="category" required

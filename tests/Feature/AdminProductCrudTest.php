@@ -21,8 +21,10 @@ class AdminProductCrudTest extends TestCase
 
         $this->get(route('admin.products.index'))
             ->assertOk()
-            ->assertSee('Panel admin')
+            ->assertSee('Profil toko')
             ->assertSee('Quenchless Custom Series S')
+            ->assertDontSee('Slug URL')
+            ->assertDontSee('quenchless-custom-series-s')
             ->assertSee('Tambah produk')
             ->assertSee('Ubah Quenchless Custom Series S');
     }
@@ -54,7 +56,6 @@ class AdminProductCrudTest extends TestCase
         $product = Product::query()->create($this->validProductDataForModel());
         $data = $this->validProductData();
         $data['name'] = 'Studio Electric Guitar Updated';
-        $data['slug'] = 'studio-electric-guitar-updated';
 
         $this->actingAs($this->admin())
             ->put(route('admin.products.update', $product), $data)
@@ -63,7 +64,7 @@ class AdminProductCrudTest extends TestCase
         $this->assertDatabaseHas('products', [
             'id' => $product->id,
             'name' => 'Studio Electric Guitar Updated',
-            'slug' => 'studio-electric-guitar-updated',
+            'slug' => 'studio-electric-guitar',
         ]);
     }
 
@@ -101,16 +102,19 @@ class AdminProductCrudTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_duplicate_slug_is_rejected(): void
+    public function test_duplicate_product_names_receive_a_unique_generated_slug(): void
     {
         Product::query()->create($this->validProductDataForModel());
         $data = $this->validProductData();
-        $data['name'] = 'Another Product';
 
         $this->actingAs($this->admin())
-            ->from(route('admin.products.index'))
             ->post(route('admin.products.store'), $data)
-            ->assertSessionHasErrors('slug');
+            ->assertRedirect(route('admin.products.index'));
+
+        $this->assertDatabaseHas('products', [
+            'name' => 'Studio Electric Guitar',
+            'slug' => 'studio-electric-guitar-2',
+        ]);
     }
 
     private function admin(): User
@@ -125,7 +129,6 @@ class AdminProductCrudTest extends TestCase
     {
         return [
             'name' => 'Studio Electric Guitar',
-            'slug' => 'studio-electric-guitar',
             'category' => 'gitar',
             'subtitle' => 'Gitar Elektrik',
             'price' => 12500000,
@@ -148,6 +151,7 @@ class AdminProductCrudTest extends TestCase
     private function validProductDataForModel(): array
     {
         $data = $this->validProductData();
+        $data['slug'] = 'studio-electric-guitar';
         $data['category_label'] = 'Gitar';
         $data['specs'] = ['Pickup' => 'Dual Alnico V'];
         $data['image'] = 'images/placeholders/product-electric-guitar.jpg';

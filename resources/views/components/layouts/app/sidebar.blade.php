@@ -9,7 +9,7 @@
     <flux:sidebar sticky stashable class="border-r border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
         <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
-        <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}"
+        <a href="{{ auth()->user()->isAdmin() ? route('home') : route('dashboard') }}"
             class="mr-5 flex items-center gap-3" wire:navigate>
             <span
                 class="flex size-8 items-center justify-center rounded-md bg-amber-500 font-serif text-lg font-bold text-neutral-950">Q</span>
@@ -22,27 +22,30 @@
         </a>
 
         <flux:navlist variant="outline">
-            <flux:navlist.group heading="Akun" class="grid">
-                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
-                    wire:navigate>Dashboard</flux:navlist.item>
-            </flux:navlist.group>
             @if (auth()->user()->isAdmin())
-                <flux:navlist.group heading="Administrasi" class="grid">
-                    <flux:navlist.item icon="layout-grid" :href="route('admin.dashboard')"
-                        :current="request()->routeIs('admin.dashboard')" wire:navigate>Panel admin</flux:navlist.item>
+                <flux:navlist.group heading="Kelola toko" class="grid">
                     <flux:navlist.item icon="archive-box" :href="route('admin.products.index')"
                         :current="request()->routeIs('admin.products.*')" wire:navigate>Produk</flux:navlist.item>
+                    <flux:navlist.item icon="cog" :href="route('admin.dashboard')"
+                        :current="request()->routeIs('admin.dashboard')" wire:navigate>Profil toko</flux:navlist.item>
+                </flux:navlist.group>
+            @else
+                <flux:navlist.group heading="Akun" class="grid">
+                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
+                        wire:navigate>Dashboard</flux:navlist.item>
                 </flux:navlist.group>
             @endif
         </flux:navlist>
 
         <flux:spacer />
 
-        <flux:navlist variant="outline">
-            <flux:navlist.item icon="home" :href="route('home')" wire:navigate>Beranda toko</flux:navlist.item>
-            <flux:navlist.item icon="squares-2x2" :href="route('catalog')" wire:navigate>Katalog publik
-            </flux:navlist.item>
-        </flux:navlist>
+        @unless (auth()->user()->isAdmin())
+            <flux:navlist variant="outline">
+                <flux:navlist.item icon="home" :href="route('home')" wire:navigate>Beranda toko</flux:navlist.item>
+                <flux:navlist.item icon="squares-2x2" :href="route('catalog')" wire:navigate>Katalog publik
+                </flux:navlist.item>
+            </flux:navlist>
+        @endunless
 
         <!-- Desktop User Menu -->
         <flux:dropdown position="bottom" align="start">
@@ -71,7 +74,7 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item href="/settings/profile" icon="cog" wire:navigate>Settings</flux:menu.item>
+                    <flux:menu.item href="/settings/profile" icon="cog" wire:navigate>Pengaturan akun</flux:menu.item>
                 </flux:menu.radio.group>
 
                 <flux:menu.separator />
@@ -117,7 +120,7 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item href="/settings/profile" icon="cog" wire:navigate>Settings</flux:menu.item>
+                    <flux:menu.item href="/settings/profile" icon="cog" wire:navigate>Pengaturan akun</flux:menu.item>
                 </flux:menu.radio.group>
 
                 <flux:menu.separator />

@@ -26,7 +26,6 @@ class ProductController extends Controller
 
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('name', 'like', $search)
-                        ->orWhere('slug', 'like', $search)
                         ->orWhere('category_label', 'like', $search);
                 });
             })
@@ -45,6 +44,7 @@ class ProductController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatedProductData($request);
+        $data['slug'] = $this->uniqueSlug($data['name']);
         $data['image'] = $request->file('image')->store('products', 'public');
 
         Product::query()->create($data);
@@ -96,7 +96,6 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:180', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('products', 'slug')->ignore($product?->id)],
             'category' => ['required', Rule::in(array_keys(ProductCatalog::categories()))],
             'subtitle' => ['required', 'string', 'max:255'],
             'price' => ['required', 'integer', 'min:0'],
@@ -132,5 +131,19 @@ class ProductController extends Controller
         $data['specs'] = $specs;
 
         return $data;
+    }
+
+    private function uniqueSlug(string $name): string
+    {
+        $base = Str::slug($name) ?: 'produk';
+        $slug = Str::substr($base, 0, 180);
+        $suffix = 2;
+
+        while (Product::query()->where('slug', $slug)->exists()) {
+            $ending = '-'.$suffix++;
+            $slug = Str::substr($base, 0, 180 - strlen($ending)).$ending;
+        }
+
+        return $slug;
     }
 }

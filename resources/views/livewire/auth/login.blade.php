@@ -40,7 +40,7 @@ new #[Layout('components.layouts.auth')]
         RateLimiter::clear($this->throttleKey());
         Session::regenerate();
 
-        $defaultRoute = Auth::user()->isAdmin() ? 'admin.dashboard' : 'dashboard';
+        $defaultRoute = Auth::user()->isAdmin() ? 'home' : 'dashboard';
 
         $this->redirectIntended(default: route($defaultRoute, absolute: false), navigate: true);
     }
@@ -91,18 +91,9 @@ new #[Layout('components.layouts.auth')]
             autocomplete="email" placeholder="nama@email.com" />
 
         <!-- Password -->
-        <div class="relative" x-data="{ visible: false }">
+        <div class="relative">
             <flux:input wire:model="password" label="Kata sandi" type="password" name="password" required
-                autocomplete="current-password" placeholder="Masukkan kata sandi" class="pr-12"
-                x-bind:type="visible ? 'text' : 'password'" />
-
-            <button type="button" x-on:click="visible = !visible"
-                x-bind:aria-label="visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
-                x-bind:title="visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
-                class="absolute right-2 bottom-1.5 inline-flex size-9 items-center justify-center rounded-md text-neutral-500 transition hover:bg-white/5 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <flux:icon name="eye" x-show="!visible" class="size-5" />
-                <flux:icon name="eye-slash" x-show="visible" class="size-5" />
-            </button>
+                autocomplete="current-password" placeholder="Masukkan kata sandi" viewable />
 
             @if (Route::has('password.request'))
                 <x-text-link class="q-auth-link absolute right-0 top-0" href="{{ route('password.request') }}">

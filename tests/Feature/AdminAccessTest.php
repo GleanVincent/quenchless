@@ -34,10 +34,34 @@ class AdminAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Panel Admin');
+            ->assertSee('Profil toko')
+            ->assertDontSee('Beranda toko')
+            ->assertDontSee('Katalog publik');
     }
 
-    public function test_admins_are_redirected_to_the_admin_dashboard_after_login(): void
+    public function test_admins_see_management_links_on_the_public_storefront(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => User::ROLE_ADMIN])->save();
+
+        $this->actingAs($admin)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee('Kelola toko')
+            ->assertSee('Kelola produk')
+            ->assertSee('Profil toko');
+    }
+
+    public function test_customers_do_not_see_admin_management_links_on_the_storefront(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('Kelola toko')
+            ->assertDontSee('Kelola produk');
+    }
+
+    public function test_admins_are_redirected_to_the_storefront_after_login(): void
     {
         $admin = User::factory()->create();
         $admin->forceFill(['role' => User::ROLE_ADMIN])->save();
@@ -47,7 +71,7 @@ class AdminAccessTest extends TestCase
             ->set('password', 'password')
             ->call('login')
             ->assertHasNoErrors()
-            ->assertRedirect(route('admin.dashboard', absolute: false));
+            ->assertRedirect(route('home', absolute: false));
     }
 
     public function test_new_users_default_to_the_customer_role(): void

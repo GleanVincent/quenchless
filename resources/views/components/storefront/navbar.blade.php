@@ -2,6 +2,8 @@
     $homeUrl = route('home');
     $catalogUrl = \Illuminate\Support\Facades\Route::has('catalog') ? route('catalog') : $homeUrl . '#koleksi';
     $whatsappUrl = \App\Data\ProductCatalog::whatsappUrl();
+    $isAdmin = auth()->check() && auth()->user()->isAdmin();
+    $accountUrl = $isAdmin ? route('admin.dashboard') : route('dashboard');
 @endphp
 
 <header id="sf-navbar" class="sf-navbar fixed top-0 right-0 left-0 z-50 border-b border-transparent">
@@ -52,6 +54,35 @@
 
         <!-- Kanan: 3 Ikon Minimalis -->
         <div class="flex items-center justify-end gap-3 sm:gap-4">
+            @if ($isAdmin)
+                <details class="group relative hidden lg:block">
+                    <summary
+                        aria-label="Buka menu kelola toko" title="Kelola toko"
+                        class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full text-[#DFBA78] transition hover:bg-white/5 xl:h-auto xl:w-auto xl:gap-1.5 xl:px-3 xl:py-2 xl:text-sm xl:font-medium">
+                        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <span class="hidden xl:inline">Kelola toko</span>
+                        <svg class="hidden size-4 transition group-open:rotate-180 xl:block" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
+                    <div
+                        class="absolute right-0 top-full mt-2 w-52 rounded-xl border border-white/10 bg-[#141418] p-2 shadow-xl">
+                        <a href="{{ route('admin.products.index') }}"
+                            class="block rounded-lg px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/5 hover:text-[#DFBA78]">
+                            Kelola produk
+                        </a>
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="block rounded-lg px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/5 hover:text-[#DFBA78]">
+                            Profil toko
+                        </a>
+                    </div>
+                </details>
+            @endif
+
             <a
                 href="{{ $catalogUrl }}"
                 aria-label="Cari katalog"
@@ -65,9 +96,9 @@
 
             @if (\Illuminate\Support\Facades\Route::has('login'))
                 <a
-                    href="{{ auth()->check() ? route('dashboard') : route('login') }}"
-                    aria-label="{{ auth()->check() ? 'Dashboard Akun' : 'Masuk Akun' }}"
-                    title="{{ auth()->check() ? 'Dashboard' : 'Masuk Akun' }}"
+                    href="{{ auth()->check() ? $accountUrl : route('login') }}"
+                    aria-label="{{ auth()->check() ? ($isAdmin ? 'Profil toko' : 'Dashboard akun') : 'Masuk akun' }}"
+                    title="{{ auth()->check() ? ($isAdmin ? 'Profil toko' : 'Dashboard') : 'Masuk akun' }}"
                     class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/5 hover:text-[#C9A05C]"
                 >
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -107,6 +138,22 @@
                 Hubungi Showroom
             </a>
 
+            @if ($isAdmin)
+                <div class="mt-2 border-t border-white/10 pt-3">
+                    <p class="px-3 pb-1 text-xs font-semibold tracking-[0.12em] uppercase text-[#C9A05C]">
+                        Pengelolaan toko
+                    </p>
+                    <a href="{{ route('admin.products.index') }}"
+                        class="block rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+                        Kelola produk
+                    </a>
+                    <a href="{{ route('admin.dashboard') }}"
+                        class="block rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+                        Profil toko
+                    </a>
+                </div>
+            @endif
+
             <div class="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-4">
                 <a
                     href="{{ $whatsappUrl }}"
@@ -118,10 +165,10 @@
                 </a>
                 @if (\Illuminate\Support\Facades\Route::has('login'))
                     <a
-                        href="{{ auth()->check() ? route('dashboard') : route('login') }}"
+                        href="{{ auth()->check() ? $accountUrl : route('login') }}"
                         class="sf-btn-outline inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium"
                     >
-                        {{ auth()->check() ? 'Buka Dashboard' : 'Masuk Akun' }}
+                        {{ auth()->check() ? ($isAdmin ? 'Pengaturan akun' : 'Buka dashboard') : 'Masuk akun' }}
                     </a>
                 @endif
             </div>
