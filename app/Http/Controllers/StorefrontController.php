@@ -32,12 +32,14 @@ class StorefrontController extends Controller
         $filters = $request->validate([
             'kategori' => ['nullable', 'string', Rule::in(array_keys(ProductCatalog::categories()))],
             'q' => ['nullable', 'string', 'max:100'],
+            'urutkan' => ['nullable', 'string', Rule::in(['unggulan', 'nama', 'harga_terendah', 'harga_tertinggi'])],
         ]);
 
         $selectedCategory = trim((string) ($filters['kategori'] ?? ''));
         $searchQuery = trim((string) ($filters['q'] ?? ''));
+        $selectedSort = trim((string) ($filters['urutkan'] ?? 'unggulan'));
 
-        $products = Product::query()
+        $query = Product::query()
             ->when($selectedCategory !== '', fn ($query) => $query->where('category', $selectedCategory))
             ->when($searchQuery !== '', function ($query) use ($searchQuery): void {
                 $terms = preg_split('/\s+/', $searchQuery, -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -54,15 +56,29 @@ class StorefrontController extends Controller
                             ->orWhere('specs', 'like', $like);
                     });
                 }
-            })
-            ->orderBy('name')
-            ->get()
-            ->toArray();
+            });
+
+        match ($selectedSort) {
+            'nama' => $query->orderBy('name'),
+            'harga_terendah' => $query->orderBy('price')->orderBy('name'),
+            'harga_tertinggi' => $query->orderByDesc('price')->orderBy('name'),
+            default => $query->orderByDesc('featured')->orderBy('name'),
+        };
+
+        $products = $query->get()->toArray();
+        $categoryCounts = Product::query()
+            ->selectRaw('category, COUNT(*) as total')
+            ->groupBy('category')
+            ->pluck('total', 'category')
+            ->all();
 
         return view('pages.catalog', [
+            'title' => 'Katalog Produk — '.config('quenchless.name', 'Quenchless Music'),
             'products' => $products,
             'categories' => ProductCatalog::categories(),
+            'categoryCounts' => $categoryCounts,
             'selectedCategory' => $selectedCategory,
+            'selectedSort' => $selectedSort,
             'searchQuery' => $searchQuery,
             'totalProducts' => Product::count(),
         ]);
@@ -95,6 +111,25 @@ class StorefrontController extends Controller
             'whatsappUrl' => ProductCatalog::whatsappUrl($whatsappMessage),
             'storeProfile' => StoreProfile::current(),
             'relatedProducts' => $relatedProducts,
+        ]);
+    }
+
+    public function contact(): View
+    {
+        $storeProfile = StoreProfile::current();
+        $whatsappMessage = sprintf(
+            'Halo %s, saya datang dari website dan ingin berkonsultasi mengenai instrumen, harga, atau layanan showroom.',
+            config('quenchless.name', 'Quenchless Music')
+        );
+
+        return view('pages.contact', [
+            'title' => 'Hubungi Kami — '.config('quenchless.name', 'Quenchless Music'),
+            'storeProfile' => $storeProfile,
+            'whatsappUrl' => ProductCatalog::whatsappUrl($whatsappMessage),
+            'instagramUrl' => config('quenchless.social.instagram'),
+            'facebookUrl' => config('quenchless.social.facebook'),
+            'mapsUrl' => config('quenchless.showroom.maps_url'),
+            'mapsEmbedUrl' => config('quenchless.showroom.maps_embed_url'),
         ]);
     }
 }

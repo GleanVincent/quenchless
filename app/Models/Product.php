@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    protected $appends = ['image_url', 'image_object_position'];
+    protected $appends = ['image_url', 'image_object_position', 'gallery_urls'];
 
     protected $fillable = [
         'slug',
@@ -19,6 +19,7 @@ class Product extends Model
         'stock',
         'featured',
         'image',
+        'gallery',
         'image_position_x',
         'image_position_y',
         'description',
@@ -31,23 +32,75 @@ class Product extends Model
             'price' => 'integer',
             'stock' => 'integer',
             'featured' => 'boolean',
+            'gallery' => 'array',
             'image_position_x' => 'integer',
             'image_position_y' => 'integer',
             'specs' => 'array',
         ];
     }
 
+    public function resolveImageUrl(?string $path): string
+    {
+        $path = trim((string) $path);
+
+        if ($path === '') {
+            return '';
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, 'products/')) {
+            return asset('storage/'.$path);
+        }
+
+        return asset($path);
+    }
+
     public function getImageUrlAttribute(): string
     {
-        if (Str::startsWith($this->image, ['http://', 'https://'])) {
-            return $this->image;
+        return $this->resolveImageUrl($this->image);
+    }
+
+    /**
+     * All product image URLs (main cover photo first, followed by up to 4 gallery photos).
+     *
+     * @return array<int, string>
+     */
+    public function getGalleryUrlsAttribute(): array
+    {
+        $urls = [];
+
+        if ($this->image_url !== '') {
+            $urls[] = $this->image_url;
         }
 
-        if (Str::startsWith($this->image, 'products/')) {
-            return asset('storage/'.$this->image);
+        foreach ((array) ($this->gallery ?? []) as $path) {
+            $url = $this->resolveImageUrl(is_string($path) ? $path : null);
+            if ($url !== '' && ! in_array($url, $urls, true)) {
+                $urls[] = $url;
+            }
         }
 
-        return asset($this->image);
+        return $urls;
+    }
+
+    /**
+     * Extra gallery items with raw storage path and public URL (for admin edit form).
+     *
+     * @return array<int, array{path: string, url: string}>
+     */
+    public function getExtraGalleryItemsAttribute(): array
+    {
+        return collect((array) ($this->gallery ?? []))
+            ->filter(fn ($path): bool => is_string($path) && trim($path) !== '')
+            ->map(fn (string $path): array => [
+                'path' => $path,
+                'url' => $this->resolveImageUrl($path),
+            ])
+            ->values()
+            ->all();
     }
 
     public function getImageObjectPositionAttribute(): string

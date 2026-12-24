@@ -85,6 +85,12 @@ select:focus[data-flux-control] {
     font-family: 'Playfair Display', ui-serif, Georgia, Cambria, serif;
 }
 
+.storefront-theme #sf-mobile-menu nav a {
+    font-family: 'Playfair Display', ui-serif, Georgia, Cambria, serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
 .storefront-theme .sf-hero-stage {
     background-color: #0E0E10;
     background-image:
@@ -532,19 +538,21 @@ html:has(.storefront-theme) {
     }
 
     .sf-navbar>div {
-        min-height: 68px;
-        padding: 10px 28px;
-        gap: 12px;
+        min-height: 76px;
+        padding: 12px 32px;
+        gap: 16px;
     }
 
     .sf-navbar .sf-desktop-nav {
         display: flex;
-        gap: clamp(8px, 1.1vw, 16px);
+        gap: clamp(26px, 3vw, 44px);
     }
 
     .sf-desktop-nav a {
-        font-size: clamp(11px, 0.9vw, 13px);
-        letter-spacing: 0.025em;
+        font-family: 'Playfair Display', ui-serif, Georgia, Cambria, serif;
+        font-size: clamp(16px, 1.25vw, 18px);
+        font-weight: 500;
+        letter-spacing: 0.03em;
     }
 
     #sf-mobile-menu-toggle {
@@ -552,28 +560,28 @@ html:has(.storefront-theme) {
     }
 
     .sf-navbar a.group>span:first-child {
-        font-size: clamp(24px, 2.4vw, 32px);
-        letter-spacing: 0.02em;
+        font-size: clamp(28px, 2.7vw, 36px);
+        letter-spacing: 0.04em;
     }
 
     .sf-navbar a.group>span:last-child {
-        margin-top: 2px;
-        font-size: 9px;
-        letter-spacing: 0.28em;
+        margin-top: 3px;
+        font-size: 11px;
+        letter-spacing: 0.3em;
     }
 
     .sf-navbar>div>div:last-child {
-        gap: 7px;
+        gap: 10px;
     }
 
     .sf-navbar>div>div:last-child>a {
-        width: 30px;
-        height: 30px;
+        width: 38px;
+        height: 38px;
     }
 
     .sf-navbar>div>div:last-child svg {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
     }
 
     .sf-hero-content {
@@ -1065,15 +1073,15 @@ html:has(.storefront-theme) {
     }
 
     .sf-navbar a.group>span:first-child {
-        font-size: 16px;
-        letter-spacing: 0.04em;
+        font-size: 20px;
+        letter-spacing: 0.05em;
         white-space: nowrap;
     }
 
     .sf-navbar a.group>span:last-child {
-        margin-top: 2px;
-        font-size: 9px;
-        letter-spacing: 0.2em;
+        margin-top: 3px;
+        font-size: 10.5px;
+        letter-spacing: 0.22em;
         white-space: nowrap;
     }
 

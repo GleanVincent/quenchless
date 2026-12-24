@@ -16,6 +16,8 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    public const MAX_EXTRA_GALLERY_PHOTOS = 4;
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
@@ -46,6 +48,7 @@ class ProductController extends Controller
         $data = $this->validatedProductData($request);
         $data['slug'] = $this->uniqueSlug($data['name']);
         $data['image'] = $request->file('image')->store('products', 'public');
+        $data['gallery'] = $this->storeGalleryUploads($request);
 
         Product::query()->create($data);
 
@@ -63,10 +66,43 @@ class ProductController extends Controller
             unset($data['image']);
         }
 
+        $existingGallery = array_values(array_filter(
+            (array) ($product->gallery ?? []),
+            static fn ($path): bool => is_string($path) && trim($path) !== ''
+        ));
+
+        $removePaths = array_values(array_filter(
+            (array) $request->input('remove_gallery', []),
+            static fn ($path): bool => is_string($path) && trim($path) !== ''
+        ));
+
+        $keptGallery = array_values(array_diff($existingGallery, $removePaths));
+        $removedGallery = array_values(array_intersect($existingGallery, $removePaths));
+        $uploadedFiles = $this->uploadedGalleryFiles($request);
+
+        if (count($keptGallery) + count($uploadedFiles) > self::MAX_EXTRA_GALLERY_PHOTOS) {
+            throw ValidationException::withMessages([
+                'gallery' => 'Maksimal '.self::MAX_EXTRA_GALLERY_PHOTOS.' foto tambahan (total 5 foto per produk).',
+            ]);
+        }
+
+        $newGalleryPaths = [];
+        foreach ($uploadedFiles as $file) {
+            $newGalleryPaths[] = $file->store('products', 'public');
+        }
+
+        $data['gallery'] = array_values(array_merge($keptGallery, $newGalleryPaths));
+
         $product->update($data);
 
         if (isset($data['image']) && Str::startsWith($oldImage, 'products/')) {
             Storage::disk('public')->delete($oldImage);
+        }
+
+        foreach ($removedGallery as $removedPath) {
+            if (Str::startsWith($removedPath, 'products/')) {
+                Storage::disk('public')->delete($removedPath);
+            }
         }
 
         return to_route('admin.products.index')->with('status', 'Produk berhasil diperbarui.');
@@ -76,6 +112,12 @@ class ProductController extends Controller
     {
         if (Str::startsWith($product->image, 'products/')) {
             Storage::disk('public')->delete($product->image);
+        }
+
+        foreach ((array) ($product->gallery ?? []) as $galleryPath) {
+            if (is_string($galleryPath) && Str::startsWith($galleryPath, 'products/')) {
+                Storage::disk('public')->delete($galleryPath);
+            }
         }
 
         $product->delete();
@@ -101,6 +143,10 @@ class ProductController extends Controller
             'price' => ['required', 'integer', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
             'image' => [$product ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'gallery' => ['nullable', 'array', 'max:'.self::MAX_EXTRA_GALLERY_PHOTOS],
+            'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_gallery' => ['nullable', 'array'],
+            'remove_gallery.*' => ['string', 'max:500'],
             'image_position_x' => ['nullable', 'integer', 'min:0', 'max:100'],
             'image_position_y' => ['nullable', 'integer', 'min:0', 'max:100'],
             'description' => ['required', 'string', 'max:5000'],
@@ -128,6 +174,8 @@ class ProductController extends Controller
             $specs[$name] = $value;
         }
 
+        unset($data['gallery'], $data['remove_gallery']);
+
         $data['category_label'] = ProductCatalog::categories()[$data['category']];
         $data['featured'] = $request->boolean('featured');
         $data['image_position_x'] = (int) ($data['image_position_x'] ?? $product?->image_position_x ?? 50);
@@ -135,6 +183,34 @@ class ProductController extends Controller
         $data['specs'] = $specs;
 
         return $data;
+    }
+
+    /**
+     * @return array<int, \Illuminate\Http\UploadedFile>
+     */
+    private function uploadedGalleryFiles(Request $request): array
+    {
+        $files = $request->file('gallery', []);
+
+        if (! is_array($files)) {
+            return $files ? [$files] : [];
+        }
+
+        return array_values(array_filter($files));
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function storeGalleryUploads(Request $request): array
+    {
+        $paths = [];
+
+        foreach ($this->uploadedGalleryFiles($request) as $file) {
+            $paths[] = $file->store('products', 'public');
+        }
+
+        return $paths;
     }
 
     private function uniqueSlug(string $name): string

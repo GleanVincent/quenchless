@@ -471,3 +471,88 @@ window.productImageEditor = function productImageEditor(config = {}) {
         },
     };
 };
+
+window.productGalleryUploader = function productGalleryUploader(config = {}) {
+    return {
+        maxExtra: Number(config.maxExtra || 4),
+        existing: Array.isArray(config.existing)
+            ? config.existing.map((item) => ({
+                  path: item.path,
+                  url: item.url,
+                  removed: false,
+              }))
+            : [],
+        queued: [], // [{ id, file, url, name }]
+        limitNotice: '',
+
+        get activeExistingCount() {
+            return this.existing.filter((item) => !item.removed).length;
+        },
+
+        get totalExtraCount() {
+            return this.activeExistingCount + this.queued.length;
+        },
+
+        get remainingSlots() {
+            return Math.max(0, this.maxExtra - this.totalExtraCount);
+        },
+
+        syncInputFiles() {
+            if (!this.$refs.galleryInput) return;
+            const dt = new DataTransfer();
+            this.queued.forEach((entry) => dt.items.add(entry.file));
+            this.$refs.galleryInput.files = dt.files;
+        },
+
+        onFilesAdded(event) {
+            const incoming = Array.from(event.target.files || []);
+            if (incoming.length === 0) return;
+
+            this.limitNotice = '';
+            let skipped = 0;
+
+            for (const file of incoming) {
+                if (this.remainingSlots <= 0) {
+                    skipped++;
+                    continue;
+                }
+                const url = URL.createObjectURL(file);
+                this.queued.push({
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                    file,
+                    url,
+                    name: file.name,
+                });
+            }
+
+            if (skipped > 0) {
+                this.limitNotice = `Maksimal ${this.maxExtra} foto tambahan (total 5 foto per produk). ${skipped} foto tidak ditambahkan.`;
+            }
+
+            this.syncInputFiles();
+        },
+
+        removeQueued(index) {
+            const item = this.queued[index];
+            if (item && item.url) {
+                URL.revokeObjectURL(item.url);
+            }
+            this.queued.splice(index, 1);
+            this.limitNotice = '';
+            this.syncInputFiles();
+        },
+
+        toggleRemoveExisting(index) {
+            const item = this.existing[index];
+            if (!item) return;
+
+            if (item.removed && this.remainingSlots <= 0) {
+                this.limitNotice = `Hapus salah satu foto lain terlebih dahulu (maksimal ${this.maxExtra} foto tambahan).`;
+                return;
+            }
+
+            item.removed = !item.removed;
+            this.limitNotice = '';
+        },
+    };
+};

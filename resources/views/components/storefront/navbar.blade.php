@@ -1,6 +1,7 @@
 @php
     $homeUrl = route('home');
     $catalogUrl = \Illuminate\Support\Facades\Route::has('catalog') ? route('catalog') : $homeUrl . '#koleksi';
+    $contactUrl = \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : $homeUrl . '#kontak';
     $whatsappUrl = \App\Data\ProductCatalog::whatsappUrl();
     $isAdmin = auth()->check() && auth()->user()->isAdmin();
     $accountUrl = $isAdmin ? route('admin.dashboard') : route('dashboard');
@@ -10,17 +11,14 @@
     <div class="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 lg:px-8">
         <!-- Kiri: Menu Desktop / Tombol Sidebar HP -->
         <div class="flex items-center justify-start">
-            <nav aria-label="Navigasi utama" class="sf-desktop-nav hidden items-center gap-4 xl:gap-6 lg:flex">
-                <a href="{{ $homeUrl }}#filosofi" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
+            <nav aria-label="Navigasi utama" class="sf-desktop-nav hidden items-center gap-6 xl:gap-9 lg:flex">
+                <a href="{{ $homeUrl }}" class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('home') ? 'text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
                     Tentang Kami
                 </a>
-                <a href="{{ $catalogUrl }}" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
+                <a href="{{ $catalogUrl }}" class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('catalog', 'products.show') ? 'text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
                     Produk
                 </a>
-                <a href="{{ $homeUrl }}#koleksi" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
-                    Portfolio
-                </a>
-                <a href="{{ $homeUrl }}#kontak" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
+                <a href="{{ $contactUrl }}" class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('contact') ? 'text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
                     Hubungi
                 </a>
             </nav>
@@ -149,17 +147,14 @@
 
     <nav aria-label="Navigasi seluler" class="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-5">
         <div class="flex flex-col gap-1.5">
-            <a href="{{ $homeUrl }}#filosofi" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+            <a href="{{ $homeUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('home') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
                 Tentang Kami
             </a>
-            <a href="{{ $catalogUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+            <a href="{{ $catalogUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('catalog', 'products.show') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
                 Produk
             </a>
-            <a href="{{ $homeUrl }}#koleksi" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
-                Portfolio
-            </a>
-            <a href="{{ $homeUrl }}#kontak" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
-                Hubungi Showroom
+            <a href="{{ $contactUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('contact') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
+                Hubungi
             </a>
 
             @if ($isAdmin)

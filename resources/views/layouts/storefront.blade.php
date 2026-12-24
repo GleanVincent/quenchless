@@ -20,7 +20,7 @@
             @yield('content')
         </main>
 
-        <x-storefront.footer />
+        <x-storefront.footer :compact="request()->routeIs('contact', 'catalog')" />
     </div>
 
     <script>

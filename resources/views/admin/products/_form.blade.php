@@ -83,7 +83,7 @@
     >
         <div class="flex items-center justify-between gap-2">
             <label for="{{ $formId }}-image"
-                class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Foto produk</label>
+                class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Foto utama produk</label>
             <span x-cloak x-show="edited"
                 class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                 Foto sudah diedit
@@ -317,6 +317,105 @@
                 </div>
             </div>
         </template>
+    </div>
+
+    {{-- Galeri Foto Tambahan (Maks. 4 foto -> total hingga 5 foto per produk) --}}
+    <div
+        x-data="productGalleryUploader({
+            maxExtra: {{ \App\Http\Controllers\Admin\ProductController::MAX_EXTRA_GALLERY_PHOTOS }},
+            existing: @js($editing ? $product->extra_gallery_items : [])
+        })"
+        class="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-3.5 dark:border-neutral-800 dark:bg-neutral-900/50"
+    >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <label for="{{ $formId }}-gallery-picker"
+                    class="block text-sm font-medium text-neutral-800 dark:text-neutral-200">Galeri foto tambahan (opsional)</label>
+                <p class="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                    Tambahkan hingga 4 foto sudut lain (belakang, headstock, detail body) untuk slider halaman detail.
+                </p>
+            </div>
+            <span class="rounded-full border border-neutral-300 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
+                x-text="totalExtraCount + ' / ' + maxExtra + ' foto tambahan'"></span>
+        </div>
+
+        {{-- Input file asli yang dikirim ke server (disinkronkan via DataTransfer) --}}
+        <input x-ref="galleryInput" type="file" name="gallery[]" multiple accept="image/jpeg,image/png,image/webp" class="hidden">
+
+        {{-- Hidden input untuk menandai foto lama yang dihapus --}}
+        <template x-for="item in existing" x-bind:key="item.path">
+            <template x-if="item.removed">
+                <input type="hidden" name="remove_gallery[]" x-bind:value="item.path">
+            </template>
+        </template>
+
+        {{-- Grid preview foto galeri (lama + baru) --}}
+        <div x-show="existing.length > 0 || queued.length > 0" x-cloak class="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+            {{-- Foto lama --}}
+            <template x-for="(item, index) in existing" x-bind:key="item.path">
+                <div class="group relative aspect-[4/4.3] overflow-hidden rounded-lg border bg-[#121215]"
+                    x-bind:class="item.removed ? 'border-red-500/60 opacity-45' : 'border-neutral-300 dark:border-neutral-700'">
+                    <img x-bind:src="item.url" alt="Foto galeri produk" class="size-full object-cover">
+                    <button type="button" x-on:click="toggleRemoveExisting(index)"
+                        x-bind:title="item.removed ? 'Batalkan hapus foto' : 'Hapus foto ini'"
+                        class="absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-full text-xs font-bold shadow transition"
+                        x-bind:class="item.removed ? 'bg-amber-500 text-neutral-950' : 'bg-black/75 text-white hover:bg-red-600'">
+                        <span x-text="item.removed ? '↺' : '×'"></span>
+                    </button>
+                    <span x-show="item.removed"
+                        class="absolute inset-x-0 bottom-0 bg-red-600/90 py-0.5 text-center text-[10px] font-semibold text-white">
+                        Akan dihapus
+                    </span>
+                </div>
+            </template>
+
+            {{-- Foto baru yang akan diunggah --}}
+            <template x-for="(item, index) in queued" x-bind:key="item.id">
+                <div class="group relative aspect-[4/4.3] overflow-hidden rounded-lg border border-amber-500/60 bg-[#121215]">
+                    <img x-bind:src="item.url" x-bind:alt="item.name" class="size-full object-cover">
+                    <button type="button" x-on:click="removeQueued(index)" title="Hapus dari antrean"
+                        class="absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-full bg-black/75 text-xs font-bold text-white shadow transition hover:bg-red-600">
+                        ×
+                    </button>
+                    <span class="absolute inset-x-0 bottom-0 bg-amber-500/90 py-0.5 text-center text-[10px] font-semibold text-neutral-950">
+                        Baru
+                    </span>
+                </div>
+            </template>
+        </div>
+
+        {{-- Tombol tambah foto tambahan --}}
+        <div class="flex flex-wrap items-center gap-3">
+            <label
+                x-bind:for="remainingSlots > 0 ? '{{ $formId }}-gallery-picker' : null"
+                x-bind:class="remainingSlots > 0 ? 'cursor-pointer border-amber-500/50 bg-amber-500/10 text-amber-800 hover:bg-amber-500 hover:text-neutral-950 dark:text-amber-300 dark:hover:text-neutral-950' : 'cursor-not-allowed border-neutral-300 bg-neutral-200/70 text-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-500'"
+                class="inline-flex min-h-9 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition">
+                <flux:icon name="photo" class="size-4" />
+                <span x-text="remainingSlots > 0 ? 'Tambah foto galeri (sisa ' + remainingSlots + ')' : 'Maksimal 4 foto tambahan tercapai'"></span>
+            </label>
+            <input
+                id="{{ $formId }}-gallery-picker"
+                type="file"
+                multiple
+                accept="image/jpeg,image/png,image/webp"
+                x-bind:disabled="remainingSlots <= 0"
+                x-on:change="onFilesAdded($event); $event.target.value = ''"
+                class="sr-only"
+            >
+        </div>
+
+        <p x-cloak x-show="limitNotice" x-text="limitNotice" class="text-xs font-medium text-amber-700 dark:text-amber-300"></p>
+
+        @if ($formState && $errors->has('gallery'))
+            <p class="text-xs text-red-600">{{ $errors->first('gallery') }}</p>
+        @endif
+        @if ($formState)
+            @foreach ($errors->getMessages() as $field => $messages)
+                @if (str_starts_with($field, 'gallery.'))
+                    <p class="text-xs text-red-600">{{ $messages[0] }}</p>
+                @endif
+            @endforeach
+        @endif
     </div>
 
     <div>

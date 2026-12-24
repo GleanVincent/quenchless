@@ -174,4 +174,112 @@ class ProductDetailTest extends TestCase
             ->assertOk()
             ->assertSee('object-cover', false);
     }
+
+    public function test_contact_page_renders_fast_response_wa_instagram_portfolio_and_google_maps(): void
+    {
+        StoreProfile::query()->create([
+            'description' => 'Profil toko Quenchless Music.',
+            'whatsapp_number' => '+62 898-3747-078',
+        ]);
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('Contact Center')
+            ->assertSee('Fast Response WA')
+            ->assertSee('Portofolio')
+            ->assertSee('https://www.instagram.com/quenchless_musik/', false)
+            ->assertSee('https://wa.me/628983747078', false)
+            ->assertSee('Quenchless Musik Palembang')
+            ->assertSee('output=embed', false);
+    }
+
+    public function test_admin_can_upload_edit_and_delete_multi_photo_gallery_and_detail_page_renders_slider(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+
+        $admin = \App\Models\User::factory()->create();
+        $admin->forceFill(['role' => \App\Models\User::ROLE_ADMIN])->save();
+
+        $makePhoto = static fn (string $name): \Illuminate\Http\UploadedFile => new \Illuminate\Http\UploadedFile(
+            base_path('public/images/placeholders/product-electric-guitar.jpg'),
+            $name,
+            'image/jpeg',
+            null,
+            true
+        );
+
+        // 1. Store product with 1 main photo + 3 extra gallery photos (total 4 photos)
+        $this->actingAs($admin)
+            ->post(route('admin.products.store'), [
+                'name' => 'Custom Strat Sunburst',
+                'category' => 'gitar',
+                'subtitle' => 'Gitar Elektrik Custom',
+                'price' => 21500000,
+                'stock' => 2,
+                'image' => $makePhoto('front.jpg'),
+                'gallery' => [
+                    $makePhoto('back.jpg'),
+                    $makePhoto('headstock.jpg'),
+                    $makePhoto('body.jpg'),
+                ],
+                'description' => 'Gitar custom dengan 4 sudut foto.',
+                'specs' => [
+                    ['name' => 'Body', 'value' => 'Alder'],
+                ],
+            ])
+            ->assertRedirect(route('admin.products.index'));
+
+        $product = Product::query()->where('slug', 'custom-strat-sunburst')->firstOrFail();
+
+        $this->assertCount(3, $product->gallery);
+        $this->assertCount(4, $product->gallery_urls);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($product->image);
+        foreach ($product->gallery as $path) {
+            \Illuminate\Support\Facades\Storage::disk('public')->assertExists($path);
+        }
+
+        // 2. Detail page displays slider, counter, thumbnails, and lightbox
+        $this->get(route('products.show', $product->slug))
+            ->assertOk()
+            ->assertSee('data-gallery-track', false)
+            ->assertSee('1 / 4')
+            ->assertSee('data-gallery-thumb="3"', false)
+            ->assertSee('sf-gallery-lightbox', false);
+
+        // 3. Update product: remove 1 old gallery photo & add 2 new gallery photos (total 4 extra = 5 photos)
+        $removedPath = $product->gallery[0];
+        $this->actingAs($admin)
+            ->put(route('admin.products.update', $product), [
+                'name' => 'Custom Strat Sunburst',
+                'category' => 'gitar',
+                'subtitle' => 'Gitar Elektrik Custom',
+                'price' => 21500000,
+                'stock' => 2,
+                'remove_gallery' => [$removedPath],
+                'gallery' => [
+                    $makePhoto('neck.jpg'),
+                    $makePhoto('bridge.jpg'),
+                ],
+                'description' => 'Gitar custom dengan 5 sudut foto.',
+                'specs' => [
+                    ['name' => 'Body', 'value' => 'Alder'],
+                ],
+            ])
+            ->assertRedirect(route('admin.products.index'));
+
+        $product->refresh();
+        $this->assertCount(4, $product->gallery);
+        $this->assertCount(5, $product->gallery_urls);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($removedPath);
+
+        // 4. Deleting product cleans up both main photo and all gallery photos
+        $allPaths = array_merge([$product->image], $product->gallery);
+        $this->actingAs($admin)
+            ->delete(route('admin.products.destroy', $product))
+            ->assertRedirect(route('admin.products.index'));
+
+        foreach ($allPaths as $path) {
+            \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($path);
+        }
+    }
 }

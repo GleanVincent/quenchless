@@ -10,6 +10,7 @@ use Livewire\Volt\Volt;
 Route::get('/', [StorefrontController::class, 'home'])->name('home');
 Route::get('/katalog', [StorefrontController::class, 'catalog'])->name('catalog');
 Route::get('/produk/{product:slug}', [StorefrontController::class, 'show'])->name('products.show');
+Route::get('/hubungi', [StorefrontController::class, 'contact'])->name('contact');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified', 'admin'])

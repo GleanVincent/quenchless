@@ -1,6 +1,11 @@
+@props([
+    'compact' => false,
+])
+
 @php
     $homeUrl = route('home');
     $catalogUrl = \Illuminate\Support\Facades\Route::has('catalog') ? route('catalog') : $homeUrl . '#koleksi';
+    $contactUrl = \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : $homeUrl . '#kontak';
     $whatsappUrl = \App\Data\ProductCatalog::whatsappUrl();
     $storeProfile = \App\Models\StoreProfile::current();
     $showroomAddress = config('quenchless.showroom.address');
@@ -25,7 +30,8 @@
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_25%_35%,rgba(201,160,92,0.12),transparent_70%)]"></div>
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+    <div class="relative mx-auto max-w-7xl px-4 {{ $compact ? 'py-6' : 'py-14 lg:py-16' }} sm:px-6 lg:px-8">
+        @unless ($compact)
         {{-- Bagian Utama: Hubungi Kami + Peta Google Maps --}}
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {{-- Kolom Kiri: Info Kontak & Follow Us --}}
@@ -168,14 +174,16 @@
                 </div>
             </div>
         </div>
+        @endunless
 
         {{-- Baris Bawah: Copyright & Navigasi Ringkas --}}
-        <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-[#B8B5AE] sm:flex-row sm:items-center">
+        <div class="{{ $compact ? '' : 'mt-12 border-t border-white/10 pt-6' }} flex flex-col items-start justify-between gap-4 text-sm text-[#B8B5AE] sm:flex-row sm:items-center">
             <p>&copy; {{ date('Y') }} {{ config('quenchless.name') }}. Seluruh hak cipta dilindungi.</p>
             <div class="flex flex-wrap items-center gap-5">
                 <a href="{{ $homeUrl }}" class="transition hover:text-[#DFBA78]">Beranda</a>
-                <a href="{{ $homeUrl }}#filosofi" class="transition hover:text-[#DFBA78]">Tentang Kami</a>
+                <a href="{{ $homeUrl }}" class="transition hover:text-[#DFBA78]">Tentang Kami</a>
                 <a href="{{ $catalogUrl }}" class="transition hover:text-[#DFBA78]">Produk</a>
+                <a href="{{ $contactUrl }}" class="transition hover:text-[#DFBA78]">Hubungi</a>
                 <span class="text-white/40">Est. {{ config('quenchless.established_year') }}</span>
             </div>
         </div>
