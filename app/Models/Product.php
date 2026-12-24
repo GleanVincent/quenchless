@@ -3,18 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-<<<<<<< Updated upstream
 use Illuminate\Support\Str;
 
 class Product extends Model
 {
     protected $appends = ['image_url'];
 
-=======
-
-class Product extends Model
-{
->>>>>>> Stashed changes
     protected $fillable = [
         'slug',
         'name',
@@ -38,8 +32,6 @@ class Product extends Model
             'specs' => 'array',
         ];
     }
-<<<<<<< Updated upstream
-
     public function getImageUrlAttribute(): string
     {
         if (Str::startsWith($this->image, ['http://', 'https://'])) {
@@ -52,6 +44,4 @@ class Product extends Model
 
         return asset($this->image);
     }
-=======
->>>>>>> Stashed changes
 }

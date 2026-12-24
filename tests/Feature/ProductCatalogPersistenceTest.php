@@ -10,6 +10,20 @@ class ProductCatalogPersistenceTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_product_seeder_creates_25_products_and_is_idempotent(): void
+    {
+        $this->seed(ProductSeeder::class);
+
+        $this->assertDatabaseCount('products', 25);
+
+        $this->seed(ProductSeeder::class);
+
+        $this->assertDatabaseCount('products', 25);
+        $this->assertDatabaseHas('products', [
+            'slug' => 'quenchless-twin-reverb-combo',
+        ]);
+    }
+
     public function test_homepage_reads_featured_products_from_database(): void
     {
         $this->seed(ProductSeeder::class);

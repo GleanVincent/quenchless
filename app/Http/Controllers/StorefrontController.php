@@ -4,12 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Data\ProductCatalog;
 use App\Models\Product;
-<<<<<<< Updated upstream
 use App\Models\StoreProfile;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-=======
->>>>>>> Stashed changes
 use Illuminate\View\View;
 
 class StorefrontController extends Controller
@@ -19,10 +16,7 @@ class StorefrontController extends Controller
         return view('pages.home', [
             'brands' => ProductCatalog::brands(),
             'highlights' => ProductCatalog::highlights(),
-<<<<<<< Updated upstream
             'storeProfile' => StoreProfile::current(),
-=======
->>>>>>> Stashed changes
             'featuredProducts' => Product::query()
                 ->where('featured', true)
                 ->orderBy('id')

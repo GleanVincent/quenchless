@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -29,7 +30,11 @@ new #[Layout('components.layouts.auth')]
 
         $this->ensureIsNotRateLimited();
 
-        if (!Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
+        if (!Auth::attempt([
+            'email' => $this->email,
+            'password' => $this->password,
+            'role' => User::ROLE_ADMIN,
+        ], $this->remember)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -40,9 +45,7 @@ new #[Layout('components.layouts.auth')]
         RateLimiter::clear($this->throttleKey());
         Session::regenerate();
 
-        $defaultRoute = Auth::user()->isAdmin() ? 'home' : 'dashboard';
-
-        $this->redirectIntended(default: route($defaultRoute, absolute: false), navigate: true);
+        $this->redirectIntended(default: route('home', absolute: false), navigate: true);
     }
 
     /**
@@ -79,7 +82,7 @@ new #[Layout('components.layouts.auth')]
     <div class="q-auth-heading space-y-2">
         <p class="q-auth-eyebrow">AKUN QUENCHLESS</p>
         <h2>Selamat datang kembali</h2>
-        <p>Masuk untuk melanjutkan ke akun Anda.</p>
+        <p>Masuk sebagai admin untuk mengelola toko.</p>
     </div>
 
     <!-- Session Status -->
@@ -106,12 +109,7 @@ new #[Layout('components.layouts.auth')]
         <flux:checkbox wire:model="remember" label="Ingat saya" />
 
         <div class="flex items-center justify-end">
-            <flux:button variant="primary" type="submit" class="q-auth-submit w-full">Masuk ke akun</flux:button>
+            <flux:button variant="primary" type="submit" class="q-auth-submit w-full">Masuk sebagai admin</flux:button>
         </div>
     </form>
-
-    <div class="q-auth-register space-x-1 text-sm">
-        Belum punya akun?
-        <x-text-link class="q-auth-link" href="{{ route('register') }}">Buat akun</x-text-link>
-    </div>
 </div>
