@@ -2,39 +2,29 @@
 
 namespace Tests\Feature\Auth;
 
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Volt\Volt;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_can_be_rendered(): void
+    public function test_registration_attempt_redirects_to_login_with_notice(): void
     {
-        $response = $this->get('/register');
-
-        $response->assertStatus(200);
+        $this->get('/register')
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('status', 'Pendaftaran akun hanya dapat dilakukan oleh admin.');
     }
 
-    public function test_new_users_can_register(): void
+    public function test_registration_submission_does_not_create_an_account(): void
     {
-        $response = Volt::test('auth.register')
-            ->set('name', 'Test User')
-            ->set('email', 'test@example.com')
-            ->set('password', 'password')
-            ->set('password_confirmation', 'password')
-            ->call('register');
-
-        $response
-            ->assertHasNoErrors()
-            ->assertRedirect(route('dashboard', absolute: false));
-
-        $this->assertAuthenticated();
-        $this->assertDatabaseHas('users', [
+        $this->post('/register', [
+            'name' => 'Test User',
             'email' => 'test@example.com',
-            'role' => User::ROLE_CUSTOMER,
-        ]);
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertStatus(405);
+
+        $this->assertDatabaseMissing('users', ['email' => 'test@example.com']);
     }
 }

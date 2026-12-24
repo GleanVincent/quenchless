@@ -23,7 +23,19 @@ class AdminAccessTest extends TestCase
 
         $this->actingAs($customer)
             ->get(route('admin.dashboard'))
-            ->assertForbidden();
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('status', 'Sesi akun non-admin telah diakhiri. Silakan masuk dengan akun admin.');
+
+        $this->assertGuest();
+    }
+
+    public function test_customers_cannot_access_the_user_dashboard(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertRedirect(route('login'));
+
+        $this->assertGuest();
     }
 
     public function test_admins_can_access_the_admin_dashboard(): void

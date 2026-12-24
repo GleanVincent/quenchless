@@ -86,8 +86,8 @@
             @if (\Illuminate\Support\Facades\Route::has('login'))
                 <a
                     href="{{ auth()->check() ? $accountUrl : route('login') }}"
-                    aria-label="{{ auth()->check() ? ($isAdmin ? 'Profil toko' : 'Dashboard akun') : 'Masuk akun' }}"
-                    title="{{ auth()->check() ? ($isAdmin ? 'Profil toko' : 'Dashboard') : 'Masuk akun' }}"
+                    aria-label="{{ auth()->check() ? ($isAdmin ? 'Profil toko' : 'Dashboard akun') : 'Masuk admin' }}"
+                    title="{{ auth()->check() ? ($isAdmin ? 'Profil toko' : 'Dashboard') : 'Masuk admin' }}"
                     class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/5 hover:text-[#C9A05C]"
                 >
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -193,7 +193,7 @@
                     href="{{ auth()->check() ? $accountUrl : route('login') }}"
                     class="sf-btn-outline inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium"
                 >
-                    {{ auth()->check() ? ($isAdmin ? 'Pengaturan akun' : 'Buka dashboard') : 'Masuk akun' }}
+                    {{ auth()->check() ? ($isAdmin ? 'Pengaturan akun' : 'Buka dashboard') : 'Masuk admin' }}
                 </a>
             @endif
         </div>

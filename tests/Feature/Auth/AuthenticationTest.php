@@ -17,12 +17,15 @@ class AuthenticationTest extends TestCase
 
         $response
             ->assertStatus(200)
-            ->assertSee('Toggle password visibility');
+            ->assertSee('Toggle password visibility')
+            ->assertSee('Masuk sebagai admin')
+            ->assertDontSee('Buat akun');
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_admins_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create();
+        $user->forceFill(['role' => User::ROLE_ADMIN])->save();
 
         $response = LivewireVolt::test('auth.login')
             ->set('email', $user->email)
@@ -31,9 +34,22 @@ class AuthenticationTest extends TestCase
 
         $response
             ->assertHasNoErrors()
-            ->assertRedirect(route('dashboard', absolute: false));
+            ->assertRedirect(route('home', absolute: false));
 
         $this->assertAuthenticated();
+    }
+
+    public function test_customers_cannot_authenticate_using_the_login_screen(): void
+    {
+        $user = User::factory()->create();
+
+        LivewireVolt::test('auth.login')
+            ->set('email', $user->email)
+            ->set('password', 'password')
+            ->call('login')
+            ->assertHasErrors('email');
+
+        $this->assertGuest();
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
