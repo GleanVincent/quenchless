@@ -50,24 +50,8 @@
                     </h1>
                 </div>
 
-                <!-- Baris Bawah Hero: Tombol CTA & Penanda Tahun -->
-                <div class="sf-hero-actions relative z-20 mt-4 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-                    <div class="flex flex-wrap items-center gap-3.5">
-                        <a
-                            href="#filosofi"
-                            class="sf-btn-gold inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold tracking-wider uppercase"
-                        >
-                            <span>Kunjungi Showroom</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
-                        <a
-                            href="#koleksi"
-                            class="sf-btn-outline inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wider uppercase"
-                        >
-                            <span>Eksplorasi Profil</span>
-                        </a>
-                    </div>
-
+                <!-- Baris Bawah Hero: Penanda Tahun -->
+                <div class="sf-hero-actions relative z-20 mt-4 flex flex-col items-start justify-end gap-6 sm:flex-row sm:items-end">
                     <div class="text-left">
                         <p class="text-sm font-semibold tracking-[0.12em] uppercase leading-tight text-white">
                             Company<br class="hidden sm:inline"> Profile {{ config('quenchless.profile_year') }}
@@ -119,16 +103,6 @@
                     <p class="max-w-lg text-base leading-relaxed text-[#C2BFB8]">
                         {{ $storeProfile->description }}
                     </p>
-
-                    <div class="pt-1">
-                        <a
-                            href="#keunggulan"
-                            class="sf-btn-outline inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-medium tracking-wider uppercase"
-                        >
-                            <span>Pelajari Selengkapnya</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
-                    </div>
                 </div>
 
                 <div class="sf-profile-image p-4 pt-0 sm:p-6 sm:pt-0 lg:col-span-6 lg:p-6">

@@ -52,7 +52,7 @@
                 {{-- Kolom Kiri: Foto Produk --}}
                 <div class="lg:col-span-5">
                     <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#141418] p-3 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]">
-                        <div class="relative aspect-[4/4.4] overflow-hidden rounded-xl bg-[#0B0B0D]">
+                        <div class="relative aspect-[4/4.3] overflow-hidden rounded-xl bg-[#0B0B0D]">
                             <img
                                 src="{{ $product->image_url }}"
                                 alt="{{ $product->name }}"

@@ -4,12 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Data\ProductCatalog;
 use App\Models\Product;
-<<<<<<< Updated upstream
 use App\Models\StoreProfile;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-=======
->>>>>>> Stashed changes
 use Illuminate\View\View;
 
 class StorefrontController extends Controller
@@ -19,10 +16,7 @@ class StorefrontController extends Controller
         return view('pages.home', [
             'brands' => ProductCatalog::brands(),
             'highlights' => ProductCatalog::highlights(),
-<<<<<<< Updated upstream
             'storeProfile' => StoreProfile::current(),
-=======
->>>>>>> Stashed changes
             'featuredProducts' => Product::query()
                 ->where('featured', true)
                 ->orderBy('id')
@@ -40,17 +34,26 @@ class StorefrontController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $products = Product::query()
-            ->when($filters['kategori'] ?? null, fn ($query, $category) => $query->where('category', $category))
-            ->when($filters['q'] ?? null, function ($query, $search): void {
-                $search = '%'.$search.'%';
+        $selectedCategory = trim((string) ($filters['kategori'] ?? ''));
+        $searchQuery = trim((string) ($filters['q'] ?? ''));
 
-                $query->where(function ($query) use ($search): void {
-                    $query->where('name', 'like', $search)
-                        ->orWhere('subtitle', 'like', $search)
-                        ->orWhere('category_label', 'like', $search)
-                        ->orWhere('description', 'like', $search);
-                });
+        $products = Product::query()
+            ->when($selectedCategory !== '', fn ($query) => $query->where('category', $selectedCategory))
+            ->when($searchQuery !== '', function ($query) use ($searchQuery): void {
+                $terms = preg_split('/\s+/', $searchQuery, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+                foreach ($terms as $term) {
+                    $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
+
+                    $query->where(function ($subQuery) use ($like): void {
+                        $subQuery->where('name', 'like', $like)
+                            ->orWhere('subtitle', 'like', $like)
+                            ->orWhere('category_label', 'like', $like)
+                            ->orWhere('category', 'like', $like)
+                            ->orWhere('description', 'like', $like)
+                            ->orWhere('specs', 'like', $like);
+                    });
+                }
             })
             ->orderBy('name')
             ->get()
@@ -59,8 +62,8 @@ class StorefrontController extends Controller
         return view('pages.catalog', [
             'products' => $products,
             'categories' => ProductCatalog::categories(),
-            'selectedCategory' => $filters['kategori'] ?? '',
-            'searchQuery' => $filters['q'] ?? '',
+            'selectedCategory' => $selectedCategory,
+            'searchQuery' => $searchQuery,
             'totalProducts' => Product::count(),
         ]);
     }

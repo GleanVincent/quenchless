@@ -23,7 +23,7 @@
 
     <a href="{{ $detailUrl }}" @if ($isExternalFallback) target="_blank" rel="noopener noreferrer" @endif
         class="flex flex-1 flex-col">
-        <div class="relative mb-4 aspect-[4/4.3] overflow-hidden rounded-lg bg-[#121215]">
+        <div class="relative mb-4 aspect-[4/4.3] overflow-hidden rounded-lg bg-[#0B0B0D]">
             <img src="{{ $product['image_url'] }}" alt="{{ $product['name'] }}"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
         </div>

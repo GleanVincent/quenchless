@@ -3,18 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-<<<<<<< Updated upstream
 use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    protected $appends = ['image_url'];
+    protected $appends = ['image_url', 'image_object_position'];
 
-=======
-
-class Product extends Model
-{
->>>>>>> Stashed changes
     protected $fillable = [
         'slug',
         'name',
@@ -25,6 +19,8 @@ class Product extends Model
         'stock',
         'featured',
         'image',
+        'image_position_x',
+        'image_position_y',
         'description',
         'specs',
     ];
@@ -35,10 +31,11 @@ class Product extends Model
             'price' => 'integer',
             'stock' => 'integer',
             'featured' => 'boolean',
+            'image_position_x' => 'integer',
+            'image_position_y' => 'integer',
             'specs' => 'array',
         ];
     }
-<<<<<<< Updated upstream
 
     public function getImageUrlAttribute(): string
     {
@@ -52,6 +49,12 @@ class Product extends Model
 
         return asset($this->image);
     }
-=======
->>>>>>> Stashed changes
+
+    public function getImageObjectPositionAttribute(): string
+    {
+        $x = max(0, min(100, (int) ($this->image_position_x ?? 50)));
+        $y = max(0, min(100, (int) ($this->image_position_y ?? 50)));
+
+        return "{$x}% {$y}%";
+    }
 }

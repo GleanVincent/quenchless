@@ -27,7 +27,9 @@
         document.addEventListener('DOMContentLoaded', function () {
             const navbar = document.getElementById('sf-navbar');
             const toggleButton = document.getElementById('sf-mobile-menu-toggle');
+            const closeButton = document.getElementById('sf-mobile-menu-close');
             const mobileDrawer = document.getElementById('sf-mobile-menu');
+            const mobileBackdrop = document.getElementById('sf-mobile-backdrop');
             const openIcon = document.getElementById('sf-menu-open-icon');
             const closeIcon = document.getElementById('sf-menu-close-icon');
 
@@ -36,7 +38,16 @@
                     return;
                 }
                 toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                mobileDrawer.classList.toggle('hidden', !isOpen);
+                mobileDrawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+                mobileDrawer.classList.toggle('-translate-x-full', !isOpen);
+                mobileDrawer.classList.toggle('translate-x-0', isOpen);
+                if (mobileBackdrop) {
+                    mobileBackdrop.classList.toggle('opacity-0', !isOpen);
+                    mobileBackdrop.classList.toggle('pointer-events-none', !isOpen);
+                    mobileBackdrop.classList.toggle('opacity-100', isOpen);
+                    mobileBackdrop.classList.toggle('pointer-events-auto', isOpen);
+                }
+                document.body.classList.toggle('overflow-hidden', isOpen);
                 if (navbar) {
                     navbar.classList.toggle('is-menu-open', isOpen);
                 }
@@ -63,6 +74,18 @@
                     const isCurrentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
                     setDrawerState(!isCurrentlyOpen);
                 });
+
+                if (closeButton) {
+                    closeButton.addEventListener('click', function () {
+                        setDrawerState(false);
+                    });
+                }
+
+                if (mobileBackdrop) {
+                    mobileBackdrop.addEventListener('click', function () {
+                        setDrawerState(false);
+                    });
+                }
 
                 mobileDrawer.querySelectorAll('a').forEach(function (link) {
                     link.addEventListener('click', function () {

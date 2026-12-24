@@ -7,10 +7,10 @@
 
 <body class="min-h-screen bg-white dark:bg-zinc-800">
     <flux:sidebar sticky stashable class="border-r border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-        <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
+        <flux:sidebar.toggle class="touch-manipulation lg:hidden" icon="x-mark" />
 
         <a href="{{ auth()->user()->isAdmin() ? route('home') : route('dashboard') }}"
-            class="mr-5 flex items-center gap-3" wire:navigate>
+            class="mr-5 flex items-center gap-3">
             <span
                 class="flex size-8 items-center justify-center rounded-md bg-amber-500 font-serif text-lg font-bold text-neutral-950">Q</span>
             <span class="flex flex-col">
@@ -25,14 +25,13 @@
             @if (auth()->user()->isAdmin())
                 <flux:navlist.group heading="Kelola toko" class="grid">
                     <flux:navlist.item icon="archive-box" :href="route('admin.products.index')"
-                        :current="request()->routeIs('admin.products.*')" wire:navigate>Produk</flux:navlist.item>
+                        :current="request()->routeIs('admin.products.*')">Produk</flux:navlist.item>
                     <flux:navlist.item icon="cog" :href="route('admin.dashboard')"
-                        :current="request()->routeIs('admin.dashboard')" wire:navigate>Profil toko</flux:navlist.item>
+                        :current="request()->routeIs('admin.dashboard')">Profil toko</flux:navlist.item>
                 </flux:navlist.group>
             @else
                 <flux:navlist.group heading="Akun" class="grid">
-                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
-                        wire:navigate>Dashboard</flux:navlist.item>
+                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')">Dashboard</flux:navlist.item>
                 </flux:navlist.group>
             @endif
         </flux:navlist>
@@ -41,8 +40,8 @@
 
         @unless (auth()->user()->isAdmin())
             <flux:navlist variant="outline">
-                <flux:navlist.item icon="home" :href="route('home')" wire:navigate>Beranda toko</flux:navlist.item>
-                <flux:navlist.item icon="squares-2x2" :href="route('catalog')" wire:navigate>Katalog publik
+                <flux:navlist.item icon="home" :href="route('home')">Beranda toko</flux:navlist.item>
+                <flux:navlist.item icon="squares-2x2" :href="route('catalog')">Katalog publik
                 </flux:navlist.item>
             </flux:navlist>
         @endunless
@@ -91,7 +90,7 @@
 
     <!-- Mobile User Menu -->
     <flux:header class="lg:hidden">
-        <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+        <flux:sidebar.toggle class="touch-manipulation lg:hidden" icon="bars-2" inset="left" />
 
         <flux:spacer />
 
@@ -138,6 +137,92 @@
     {{ $slot }}
 
     @fluxScripts
+
+    <script>
+        (function () {
+            if (window.__quenchlessAdminSidebarBound) {
+                return;
+            }
+            window.__quenchlessAdminSidebarBound = true;
+
+            const isMobileViewport = () => window.matchMedia('(max-width: 1023px)').matches;
+
+            const setSidebarMobileOpen = (open) => {
+                const sidebar = document.querySelector('[data-flux-sidebar]');
+                const backdrop = document.querySelector('[data-flux-sidebar-backdrop]');
+                if (!sidebar) {
+                    return;
+                }
+
+                sidebar.removeAttribute('data-flux-sidebar-cloak');
+                sidebar.setAttribute('data-flux-sidebar-on-mobile', '');
+                sidebar.classList.add('transition-transform');
+
+                if (backdrop) {
+                    backdrop.setAttribute('data-flux-sidebar-on-mobile', '');
+                }
+
+                if (open) {
+                    sidebar.removeAttribute('data-flux-sidebar-collapsed-mobile');
+                    sidebar.removeAttribute('inert');
+                    if (backdrop) {
+                        backdrop.removeAttribute('data-flux-sidebar-collapsed-mobile');
+                    }
+                } else {
+                    sidebar.setAttribute('data-flux-sidebar-collapsed-mobile', '');
+                    sidebar.setAttribute('inert', '');
+                    if (backdrop) {
+                        backdrop.setAttribute('data-flux-sidebar-collapsed-mobile', '');
+                    }
+                }
+            };
+
+            document.addEventListener('click', function (event) {
+                const trigger = event.target.closest('[data-flux-sidebar-toggle], [data-flux-sidebar-backdrop]');
+                if (!trigger || !isMobileViewport()) {
+                    return;
+                }
+
+                const sidebar = document.querySelector('[data-flux-sidebar]');
+                if (!sidebar) {
+                    return;
+                }
+
+                const wasHidden = sidebar.hasAttribute('data-flux-sidebar-cloak') ||
+                    sidebar.hasAttribute('data-flux-sidebar-collapsed-mobile');
+
+                window.setTimeout(function () {
+                    const stillHidden = sidebar.hasAttribute('data-flux-sidebar-cloak') ||
+                        sidebar.hasAttribute('data-flux-sidebar-collapsed-mobile');
+
+                    if (stillHidden === wasHidden) {
+                        if (window.customElements && window.customElements.get('ui-sidebar')) {
+                            document.dispatchEvent(new CustomEvent('flux-sidebar-toggle', { bubbles: true }));
+                            window.setTimeout(function () {
+                                const afterEventHidden = sidebar.hasAttribute('data-flux-sidebar-cloak') ||
+                                    sidebar.hasAttribute('data-flux-sidebar-collapsed-mobile');
+                                if (afterEventHidden === wasHidden) {
+                                    setSidebarMobileOpen(wasHidden);
+                                }
+                            }, 20);
+                        } else {
+                            setSidebarMobileOpen(wasHidden);
+                        }
+                    }
+                }, 40);
+            }, true);
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape' || !isMobileViewport()) {
+                    return;
+                }
+                const sidebar = document.querySelector('[data-flux-sidebar]');
+                if (sidebar && !sidebar.hasAttribute('data-flux-sidebar-collapsed-mobile')) {
+                    setSidebarMobileOpen(false);
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

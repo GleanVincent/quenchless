@@ -102,4 +102,76 @@ class ProductDetailTest extends TestCase
 
         $this->get('/produk/tidak-ada-slug-ini')->assertNotFound();
     }
+
+    public function test_catalog_supports_multi_word_and_specification_search_with_category_filter(): void
+    {
+        Product::query()->create([
+            'slug' => 'heritage-rosewood-dreadnought',
+            'name' => 'Heritage Rosewood Dreadnought',
+            'category' => 'gitar',
+            'category_label' => 'Gitar',
+            'subtitle' => 'Gitar Akustik Buatan Tangan',
+            'price' => 28000000,
+            'stock' => 2,
+            'featured' => true,
+            'image' => 'images/placeholders/product-acoustic-guitar.svg',
+            'description' => 'Gitar akustik dreadnought solid wood.',
+            'specs' => ['Top' => 'Solid Sitka Spruce'],
+        ]);
+
+        Product::query()->create([
+            'slug' => 'monarch-classic-valve-40',
+            'name' => 'Monarch Classic Valve 40',
+            'category' => 'amplifier',
+            'category_label' => 'Amplifier',
+            'subtitle' => 'Amplifier Tabung Klasik',
+            'price' => 19200000,
+            'stock' => 4,
+            'featured' => true,
+            'image' => 'images/placeholders/product-tube-amp.svg',
+            'description' => 'Amplifier tabung 40 watt.',
+            'specs' => ['Speaker' => 'Alnico Vintage'],
+        ]);
+
+        $this->get(route('catalog', ['q' => 'gitar sitka', 'kategori' => 'gitar']))
+            ->assertOk()
+            ->assertSee('Heritage Rosewood Dreadnought')
+            ->assertDontSee('Monarch Classic Valve 40');
+    }
+
+    public function test_admin_product_form_includes_interactive_image_editor_and_storefront_uses_full_bleed_cards(): void
+    {
+        $admin = \App\Models\User::factory()->create();
+        $admin->forceFill(['role' => \App\Models\User::ROLE_ADMIN])->save();
+
+        $product = Product::query()->create([
+            'slug' => 'gitar-editor-test',
+            'name' => 'Gitar Editor Test',
+            'category' => 'gitar',
+            'category_label' => 'Gitar',
+            'subtitle' => 'Gitar Elektrik',
+            'price' => 12000000,
+            'stock' => 2,
+            'featured' => true,
+            'image' => 'images/placeholders/product-electric-guitar.jpg',
+            'description' => 'Produk uji editor foto admin.',
+            'specs' => [],
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.products.index'))
+            ->assertOk()
+            ->assertSee('productImageEditor', false)
+            ->assertSee('Editor Foto Produk')
+            ->assertSee('Hapus latar putih otomatis')
+            ->assertSee('Terapkan foto');
+
+        $this->get(route('catalog'))
+            ->assertOk()
+            ->assertSee('object-cover', false);
+
+        $this->get(route('products.show', $product->slug))
+            ->assertOk()
+            ->assertSee('object-cover', false);
+    }
 }

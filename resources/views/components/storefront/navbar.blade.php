@@ -7,15 +7,15 @@
 @endphp
 
 <header id="sf-navbar" class="sf-navbar fixed top-0 right-0 left-0 z-50 border-b border-transparent">
-    <div class="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <!-- Tengah: Menu Desktop / Hamburger HP -->
-        <div class="flex items-center">
+    <div class="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 lg:px-8">
+        <!-- Kiri: Menu Desktop / Tombol Sidebar HP -->
+        <div class="flex items-center justify-start">
             <nav aria-label="Navigasi utama" class="sf-desktop-nav hidden items-center gap-4 xl:gap-6 lg:flex">
                 <a href="{{ $homeUrl }}#filosofi" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
                     Tentang Kami
                 </a>
                 <a href="{{ $catalogUrl }}" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
-                    Katalog
+                    Produk
                 </a>
                 <a href="{{ $homeUrl }}#koleksi" class="whitespace-nowrap text-sm font-medium tracking-[0.06em] uppercase text-white/80 transition hover:text-[#C9A05C]">
                     Portfolio
@@ -42,18 +42,18 @@
             </button>
         </div>
 
-        <!-- Kiri: Wordmark -->
-        <a href="{{ $homeUrl }}" class="group flex flex-col items-center justify-center text-center">
+        <!-- Tengah: Logo Wordmark -->
+        <a href="{{ $homeUrl }}" class="group justify-self-center flex flex-col items-center justify-center text-center">
             <span class="font-serif-display text-xl font-bold tracking-[0.08em] text-white transition group-hover:text-[#C9A05C] sm:text-[26px] leading-none">
                 {{ config('quenchless.wordmark') }}
             </span>
-            <span class="mt-1 text-sm font-medium tracking-[0.34em] text-white/65 leading-none">
+            <span class="mt-1 text-[11px] font-medium tracking-[0.28em] text-white/65 sm:text-sm sm:tracking-[0.34em] leading-none">
                 {{ config('quenchless.subtitle') }}
             </span>
         </a>
 
-        <!-- Kanan: 3 Ikon Minimalis -->
-        <div class="flex items-center justify-end gap-3 sm:gap-4">
+        <!-- Kanan: Ikon Profil & WhatsApp -->
+        <div class="flex items-center justify-end gap-2 sm:gap-4">
             @if ($isAdmin)
                 <details class="group relative hidden lg:block">
                     <summary
@@ -83,17 +83,6 @@
                 </details>
             @endif
 
-            <a
-                href="{{ $catalogUrl }}"
-                aria-label="Cari katalog"
-                title="Lihat Katalog"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/5 hover:text-[#C9A05C]"
-            >
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </a>
-
             @if (\Illuminate\Support\Facades\Route::has('login'))
                 <a
                     href="{{ auth()->check() ? $accountUrl : route('login') }}"
@@ -121,57 +110,92 @@
             </a>
         </div>
     </div>
+</header>
 
-    <!-- Drawer Menu HP & Tablet -->
-    <div id="sf-mobile-menu" class="hidden border-t border-white/10 bg-[#121215] px-4 py-5 sm:px-6 lg:hidden">
-        <nav aria-label="Navigasi seluler" class="flex flex-col gap-2">
-            <a href="{{ $homeUrl }}#filosofi" class="rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+<!-- Backdrop Sidebar HP & Tablet -->
+<div
+    id="sf-mobile-backdrop"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-[60] bg-black/70 opacity-0 backdrop-blur-xs transition-opacity duration-300 lg:hidden"
+></div>
+
+<!-- Sidebar Menu HP & Tablet -->
+<aside
+    id="sf-mobile-menu"
+    aria-label="Sidebar navigasi seluler"
+    aria-hidden="true"
+    class="fixed inset-y-0 left-0 z-[70] flex w-[min(82vw,320px)] -translate-x-full flex-col border-r border-white/10 bg-[#101013] shadow-2xl transition-transform duration-300 ease-out lg:hidden"
+>
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <a href="{{ $homeUrl }}" class="flex flex-col">
+            <span class="font-serif-display text-lg font-bold tracking-[0.08em] text-white leading-none">
+                {{ config('quenchless.wordmark') }}
+            </span>
+            <span class="mt-1 text-[10px] font-medium tracking-[0.28em] text-white/60 leading-none">
+                {{ config('quenchless.subtitle') }}
+            </span>
+        </a>
+        <button
+            id="sf-mobile-menu-close"
+            type="button"
+            aria-label="Tutup menu navigasi"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/80 transition hover:border-[#C9A05C]/60 hover:text-[#C9A05C]"
+        >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <nav aria-label="Navigasi seluler" class="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-5">
+        <div class="flex flex-col gap-1.5">
+            <a href="{{ $homeUrl }}#filosofi" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
                 Tentang Kami
             </a>
-            <a href="{{ $catalogUrl }}" class="rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
-                Katalog
+            <a href="{{ $catalogUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+                Produk
             </a>
-            <a href="{{ $homeUrl }}#koleksi" class="rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+            <a href="{{ $homeUrl }}#koleksi" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
                 Portfolio
             </a>
-            <a href="{{ $homeUrl }}#kontak" class="rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+            <a href="{{ $homeUrl }}#kontak" class="rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
                 Hubungi Showroom
             </a>
 
             @if ($isAdmin)
-                <div class="mt-2 border-t border-white/10 pt-3">
-                    <p class="px-3 pb-1 text-xs font-semibold tracking-[0.12em] uppercase text-[#C9A05C]">
+                <div class="mt-3 border-t border-white/10 pt-3">
+                    <p class="px-3.5 pb-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#C9A05C]">
                         Pengelolaan toko
                     </p>
                     <a href="{{ route('admin.products.index') }}"
-                        class="block rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+                        class="block rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
                         Kelola produk
                     </a>
                     <a href="{{ route('admin.dashboard') }}"
-                        class="block rounded-lg px-3 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
+                        class="block rounded-lg px-3.5 py-2.5 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#C9A05C]">
                         Profil toko
                     </a>
                 </div>
             @endif
+        </div>
 
-            <div class="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+        <div class="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+            <a
+                href="{{ $whatsappUrl }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sf-btn-gold inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold"
+            >
+                Chat via WhatsApp
+            </a>
+            @if (\Illuminate\Support\Facades\Route::has('login'))
                 <a
-                    href="{{ $whatsappUrl }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="sf-btn-gold inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold"
+                    href="{{ auth()->check() ? $accountUrl : route('login') }}"
+                    class="sf-btn-outline inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium"
                 >
-                    Chat via WhatsApp
+                    {{ auth()->check() ? ($isAdmin ? 'Pengaturan akun' : 'Buka dashboard') : 'Masuk akun' }}
                 </a>
-                @if (\Illuminate\Support\Facades\Route::has('login'))
-                    <a
-                        href="{{ auth()->check() ? $accountUrl : route('login') }}"
-                        class="sf-btn-outline inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium"
-                    >
-                        {{ auth()->check() ? ($isAdmin ? 'Pengaturan akun' : 'Buka dashboard') : 'Masuk akun' }}
-                    </a>
-                @endif
-            </div>
-        </nav>
-    </div>
-</header>
+            @endif
+        </div>
+    </nav>
+</aside>

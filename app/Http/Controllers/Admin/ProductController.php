@@ -101,6 +101,8 @@ class ProductController extends Controller
             'price' => ['required', 'integer', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
             'image' => [$product ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_position_x' => ['nullable', 'integer', 'min:0', 'max:100'],
+            'image_position_y' => ['nullable', 'integer', 'min:0', 'max:100'],
             'description' => ['required', 'string', 'max:5000'],
             'specs' => ['nullable', 'array', 'max:12'],
             'specs.*.name' => ['nullable', 'string', 'max:80'],
@@ -128,6 +130,8 @@ class ProductController extends Controller
 
         $data['category_label'] = ProductCatalog::categories()[$data['category']];
         $data['featured'] = $request->boolean('featured');
+        $data['image_position_x'] = (int) ($data['image_position_x'] ?? $product?->image_position_x ?? 50);
+        $data['image_position_y'] = (int) ($data['image_position_y'] ?? $product?->image_position_y ?? 50);
         $data['specs'] = $specs;
 
         return $data;
