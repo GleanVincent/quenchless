@@ -58,4 +58,34 @@ class StorefrontController extends Controller
             'totalProducts' => Product::count(),
         ]);
     }
+
+    public function show(Product $product): View
+    {
+        $relatedProducts = Product::query()
+            ->whereKeyNot($product->getKey())
+            ->orderByRaw('CASE WHEN category = ? THEN 0 ELSE 1 END', [$product->category])
+            ->orderByDesc('featured')
+            ->orderBy('name')
+            ->limit(4)
+            ->get()
+            ->toArray();
+
+        $formattedPrice = ProductCatalog::formatRupiah($product->price);
+        $whatsappMessage = sprintf(
+            'Halo %s, saya tertarik dengan produk %s (%s) dengan harga %s. Apakah unit ini masih tersedia?',
+            config('quenchless.name', 'Quenchless Music'),
+            $product->name,
+            $product->subtitle,
+            $formattedPrice
+        );
+
+        return view('pages.product-detail', [
+            'title' => $product->name.' — '.config('quenchless.name', 'Quenchless Music'),
+            'product' => $product,
+            'formattedPrice' => $formattedPrice,
+            'whatsappUrl' => ProductCatalog::whatsappUrl($whatsappMessage),
+            'storeProfile' => StoreProfile::current(),
+            'relatedProducts' => $relatedProducts,
+        ]);
+    }
 }

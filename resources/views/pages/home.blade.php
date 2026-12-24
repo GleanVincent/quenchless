@@ -3,17 +3,22 @@
 @section('content')
     <div class="bg-[#0E0E10]">
         {{-- 1. HERO SECTION --}}
-        <section class="relative overflow-hidden border-b border-white/[0.09]">
+        <section id="sf-hero-section" class="sf-hero-stage-wrap relative overflow-hidden border-b border-white/[0.09]">
             <!-- Foto Ruang Panggung & 3 Spotlight Hangat -->
             <img
                 src="{{ asset('images/placeholders/hero-stage-bg.jpg') }}"
                 alt=""
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90 brightness-110"
+                class="sf-hero-bg-layer pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90 brightness-110"
                 fetchpriority="high"
                 decoding="async"
             >
-            <!-- Backlight Hangat & Siluet Fotografis Setup Band Asli -->
+            <!-- Sorotan Volumetrik 3 Lampu Panggung & Backlight Hangat Hidup -->
+            <div class="sf-hero-beams pointer-events-none absolute inset-0" aria-hidden="true">
+                <span class="sf-hero-beam sf-hero-beam--left"></span>
+                <span class="sf-hero-beam sf-hero-beam--center"></span>
+                <span class="sf-hero-beam sf-hero-beam--right"></span>
+            </div>
             <div class="sf-hero-band-backlight pointer-events-none absolute inset-0" aria-hidden="true"></div>
             <picture class="pointer-events-none">
                 <source media="(min-width: 640px)" srcset="{{ asset('images/placeholders/hero-band-silhouette-wide.png') }}">
@@ -23,12 +28,14 @@
                     aria-hidden="true"
                     class="sf-hero-band-silhouette pointer-events-none absolute"
                     width="1280"
-                    height="406"
+                    height="448"
                     fetchpriority="high"
                     decoding="async"
                 >
             </picture>
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E0E10]/35 via-transparent to-[#0E0E10]/50" aria-hidden="true"></div>
+            <!-- Kabut Tipis Atmosfer Panggung (Membungkus Kaki Stand agar Terasa 3D) -->
+            <div class="sf-hero-mist pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E0E10]/32 via-transparent to-[#0E0E10]/52" aria-hidden="true"></div>
             <div class="sf-hero-waveform pointer-events-none absolute inset-x-0 top-[52%] h-24 -translate-y-1/2 opacity-20" aria-hidden="true"></div>
 
             <div class="sf-hero-content relative flex flex-col justify-between px-5 pt-12 pb-10 sm:px-8 sm:pt-14 sm:pb-12">
