@@ -77,6 +77,53 @@
                 });
             }
 
+            const heroSection = document.getElementById('sf-hero-section');
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            if (heroSection && !prefersReducedMotion && hasFinePointer) {
+                let targetX = 0;
+                let targetY = 0;
+                let currentX = 0;
+                let currentY = 0;
+                let rafId = null;
+
+                const stepParallax = function () {
+                    currentX += (targetX - currentX) * 0.08;
+                    currentY += (targetY - currentY) * 0.08;
+                    heroSection.style.setProperty('--sf-px', currentX.toFixed(4));
+                    heroSection.style.setProperty('--sf-py', currentY.toFixed(4));
+
+                    if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
+                        rafId = requestAnimationFrame(stepParallax);
+                    } else {
+                        rafId = null;
+                    }
+                };
+
+                const queueParallax = function () {
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(stepParallax);
+                    }
+                };
+
+                heroSection.addEventListener('pointermove', function (event) {
+                    const rect = heroSection.getBoundingClientRect();
+                    if (!rect.width || !rect.height) {
+                        return;
+                    }
+                    targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+                    targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+                    queueParallax();
+                }, { passive: true });
+
+                heroSection.addEventListener('pointerleave', function () {
+                    targetX = 0;
+                    targetY = 0;
+                    queueParallax();
+                });
+            }
+
             document.querySelectorAll('[data-wishlist-toggle]').forEach(function (button) {
                 button.addEventListener('click', function (event) {
                     event.preventDefault();

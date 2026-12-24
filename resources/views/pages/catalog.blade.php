@@ -1,7 +1,7 @@
 @extends('layouts.storefront')
 
 @section('content')
-    <section class="sf-products min-h-[60vh] bg-[#0E0E10] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <section class="sf-products min-h-[60vh] bg-[#0E0E10] px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8">
         <div class="mx-auto max-w-7xl">
             <div class="mb-8 border-b border-white/10 pb-6 sm:mb-10">
                 <p class="mb-2 text-xs font-semibold tracking-[0.2em] uppercase text-[#C9A05C]">
