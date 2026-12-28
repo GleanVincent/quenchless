@@ -12,19 +12,19 @@ Route::get('/katalog', [StorefrontController::class, 'catalog'])->name('catalog'
 Route::get('/produk/{product:slug}', [StorefrontController::class, 'show'])->name('products.show');
 Route::get('/hubungi', [StorefrontController::class, 'contact'])->name('contact');
 
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified', 'admin'])
+Route::get('dashboard', fn () => to_route('admin.products.index'))
+    ->middleware(['auth', 'admin'])
     ->name('dashboard');
 
 Route::get('admin', [StoreProfileController::class, 'index'])
-    ->middleware(['auth', 'verified', 'admin'])
+    ->middleware(['auth', 'admin'])
     ->name('admin.dashboard');
 
 Route::patch('admin/store-profile', [StoreProfileController::class, 'update'])
-    ->middleware(['auth', 'verified', 'admin'])
+    ->middleware(['auth', 'admin'])
     ->name('admin.store-profile.update');
 
-Route::middleware(['auth', 'verified', 'admin'])
+Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -39,7 +39,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
-    Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
 });
 
 require __DIR__.'/auth.php';

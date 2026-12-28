@@ -296,6 +296,7 @@ html:has(.storefront-theme) {
 }
 
 .storefront-theme .sf-navbar.is-scrolled,
+.storefront-theme .sf-navbar.sf-navbar--solid,
 .storefront-theme .sf-navbar.is-menu-open {
     background: linear-gradient(100deg, rgba(13, 13, 15, 0.94) 0%, rgba(23, 21, 19, 0.94) 50%, rgba(13, 13, 15, 0.94) 100%);
     border-color: rgba(201, 160, 92, 0.2);
@@ -327,15 +328,66 @@ html:has(.storefront-theme) {
 }
 
 @media (min-width: 1024px) {
-    .sf-navbar>div>div:first-child {
-        grid-column: 2;
-        justify-self: center;
+    .sf-navbar--visitor>div {
+        position: relative;
     }
 
-    .sf-navbar>div>a.group {
+    .sf-navbar--visitor>div>a.group {
         grid-column: 1;
         justify-self: start;
     }
+
+    .sf-navbar--visitor .sf-desktop-nav:not(.sf-admin-nav) {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.storefront-theme .sf-logo-mark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1;
+    user-select: none;
+}
+
+.storefront-theme .sf-logo-script {
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.storefront-theme .sf-logo-swash {
+    width: 78%;
+    height: 7px;
+    margin-top: -1px;
+    margin-right: 1px;
+    overflow: visible;
+}
+
+.storefront-theme .sf-logo-sub {
+    margin-top: -1px;
+    margin-right: 3px;
+    font-family: 'Kalam', 'Pacifico', cursive;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.storefront-theme .sf-logo-mark--sidebar .sf-logo-script {
+    font-size: 22px;
+}
+
+.storefront-theme .sf-logo-mark--sidebar .sf-logo-sub {
+    font-size: 11px;
 }
 
 .storefront-theme .sf-desktop-nav a {
@@ -355,7 +407,8 @@ html:has(.storefront-theme) {
     transition: transform 0.2s ease;
 }
 
-.storefront-theme .sf-desktop-nav a:hover::after {
+.storefront-theme .sf-desktop-nav a:hover::after,
+.storefront-theme .sf-desktop-nav a.is-active::after {
     transform: scaleX(1);
 }
 
@@ -422,17 +475,21 @@ html:has(.storefront-theme) {
 }
 
 .sf-brand-marquee {
+    --sf-brand-gap: clamp(36px, 4.5vw, 68px);
     width: 100%;
-    height: 72px;
+    height: 76px;
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .sf-brand-track {
     display: flex;
+    align-items: center;
     width: max-content;
     height: 100%;
-    animation: sf-brand-scroll-right 38s linear infinite;
+    will-change: transform;
+    animation: sf-brand-scroll-right 34s linear infinite;
 }
 
 .sf-brand-marquee:hover .sf-brand-track {
@@ -442,91 +499,82 @@ html:has(.storefront-theme) {
 .sf-brand-list {
     display: flex;
     flex: 0 0 auto;
-    align-items: center;
-    gap: clamp(28px, 4vw, 60px);
+    align-items: baseline;
+    gap: var(--sf-brand-gap);
     margin: 0;
-    padding: 8px clamp(30px, 4vw, 64px);
+    padding: 0 var(--sf-brand-gap) 0 0;
     list-style: none;
 }
 
 .sf-brand-name {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
+    line-height: 1;
     color: rgba(255, 255, 255, 0.86);
     font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    font-size: clamp(22px, 2.4vw, 36px);
+    font-size: clamp(21px, 2.05vw, 30px);
     font-weight: 700;
     white-space: nowrap;
-    animation: sf-brand-float 4.2s ease-in-out infinite;
-    transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
 .sf-brand-name--fender {
     font-family: 'Lobster', cursive;
-    font-size: clamp(27px, 2.8vw, 40px);
+    font-size: clamp(25px, 2.45vw, 36px);
     font-weight: 400;
 }
 
 .sf-brand-name--yamaha,
 .sf-brand-name--roland {
-    font-size: clamp(21px, 2.2vw, 32px);
+    font-size: clamp(21px, 2.05vw, 30px);
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .sf-brand-name--fena {
-    font-weight: 600;
+    font-size: clamp(22px, 2.15vw, 31px);
+    font-weight: 700;
     letter-spacing: 0.02em;
 }
 
 .sf-brand-name--ibanez {
-    font-size: clamp(23px, 2.4vw, 35px);
-    font-style: italic;
-    font-weight: 800;
-    letter-spacing: -0.055em;
-}
-
-.sf-brand-name--nux,
-.sf-brand-name--boss {
-    font-size: clamp(23px, 2.4vw, 35px);
-    font-weight: 800;
-    letter-spacing: 0.12em;
-}
-
-.sf-brand-name--marshall {
-    font-family: 'Roboto Slab', Georgia, serif;
-    font-size: clamp(21px, 2.2vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
-}
-
-.sf-brand-name--cort {
-    font-size: clamp(21px, 2.2vw, 32px);
+    font-size: clamp(22px, 2.15vw, 31px);
     font-style: italic;
     font-weight: 800;
     letter-spacing: -0.04em;
 }
 
+.sf-brand-name--nux,
+.sf-brand-name--boss {
+    font-size: clamp(21px, 2.05vw, 30px);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.sf-brand-name--marshall {
+    font-family: 'Roboto Slab', Georgia, serif;
+    font-size: clamp(21px, 2.05vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.sf-brand-name--cort {
+    font-size: clamp(22px, 2.15vw, 31px);
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
 .sf-brand-name--gibson {
     font-family: 'Pacifico', cursive;
-    font-size: clamp(24px, 2.5vw, 36px);
+    font-size: clamp(22px, 2.15vw, 31px);
     font-weight: 400;
 }
 
 .sf-brand-name:hover {
     color: #DFBA78;
     text-shadow: 0 0 20px rgba(201, 160, 92, 0.35);
-    transform: translateY(-3px) scale(1.04);
-}
-
-.sf-brand-name:nth-child(3n) {
-    animation-delay: -1.4s;
-}
-
-.sf-brand-name:nth-child(3n + 1) {
-    animation-delay: -0.6s;
 }
 
 @media (min-width: 640px) {
@@ -545,41 +593,45 @@ html:has(.storefront-theme) {
 
     .sf-navbar .sf-desktop-nav {
         display: flex;
-        gap: clamp(26px, 3vw, 44px);
+        gap: clamp(18px, 2.2vw, 34px);
     }
 
     .sf-desktop-nav a {
         font-family: 'Playfair Display', ui-serif, Georgia, Cambria, serif;
-        font-size: clamp(16px, 1.25vw, 18px);
+        font-size: clamp(15px, 1.18vw, 17.5px);
         font-weight: 500;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.025em;
     }
 
     #sf-mobile-menu-toggle {
         display: none;
     }
 
-    .sf-navbar a.group>span:first-child {
-        font-size: clamp(28px, 2.7vw, 36px);
-        letter-spacing: 0.04em;
+    .sf-navbar .sf-logo-script {
+        font-size: clamp(26px, 2.35vw, 33px);
     }
 
-    .sf-navbar a.group>span:last-child {
-        margin-top: 3px;
-        font-size: 11px;
-        letter-spacing: 0.3em;
+    .sf-navbar .sf-logo-swash {
+        height: 9px;
+        margin-top: -2px;
+    }
+
+    .sf-navbar .sf-logo-sub {
+        margin-top: -1px;
+        margin-right: 4px;
+        font-size: clamp(13px, 1.1vw, 15.5px);
     }
 
     .sf-navbar>div>div:last-child {
-        gap: 10px;
+        gap: clamp(10px, 1.2vw, 16px);
     }
 
-    .sf-navbar>div>div:last-child>a {
+    .sf-navbar .sf-icon-btn {
         width: 38px;
         height: 38px;
     }
 
-    .sf-navbar>div>div:last-child svg {
+    .sf-navbar .sf-icon-btn svg {
         width: 20px;
         height: 20px;
     }
@@ -868,44 +920,11 @@ html:has(.storefront-theme) {
 
     .sf-products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        gap: 14px;
     }
 
     .sf-product-card {
-        padding: 7px;
-        border-radius: 7px;
-    }
-
-    .sf-product-card>a>div:first-child {
-        margin-bottom: 6px;
-        border-radius: 4px;
-    }
-
-    .sf-product-card>a>div:last-child {
-        gap: 4px;
-        padding: 0 1px 1px;
-    }
-
-    .sf-product-card h3 {
-        font-size: clamp(13px, 0.95vw, 17px);
-        line-height: 1.25;
-    }
-
-    .sf-product-card p {
-        font-size: clamp(11px, 0.8vw, 15px);
-        line-height: 1.2;
-    }
-
-    .sf-product-card>button {
-        top: 7px;
-        right: 7px;
-        width: 24px;
-        height: 24px;
-    }
-
-    .sf-product-card>button svg {
-        width: 15px;
-        height: 15px;
+        padding: 0;
     }
 }
 
@@ -1017,23 +1036,11 @@ html:has(.storefront-theme) {
 
 @keyframes sf-brand-scroll-right {
     from {
-        transform: translateX(-50%);
-    }
-
-    @keyframes sf-brand-float {
-
-        0%,
-        100% {
-            translate: 0 0;
-        }
-
-        50% {
-            translate: 0 -3px;
-        }
+        transform: translate3d(-50%, 0, 0);
     }
 
     to {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -1068,21 +1075,20 @@ html:has(.storefront-theme) {
     }
 
     .sf-navbar a.group {
-        align-items: center;
-        text-align: center;
+        align-items: flex-end;
+        text-align: right;
     }
 
-    .sf-navbar a.group>span:first-child {
-        font-size: 20px;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
+    .sf-navbar .sf-logo-script {
+        font-size: 22px;
     }
 
-    .sf-navbar a.group>span:last-child {
-        margin-top: 3px;
-        font-size: 10.5px;
-        letter-spacing: 0.22em;
-        white-space: nowrap;
+    .sf-navbar .sf-logo-swash {
+        height: 7px;
+    }
+
+    .sf-navbar .sf-logo-sub {
+        font-size: 11px;
     }
 
     .sf-navbar>div>div:last-child {
@@ -1207,50 +1213,7 @@ html:has(.storefront-theme) {
 
     .sf-product-card {
         min-width: 0;
-        padding: 9px;
-        border-radius: 10px;
-    }
-
-    .sf-product-card>a>div:first-child {
-        margin-bottom: 6px;
-        aspect-ratio: 1;
-        border-radius: 6px;
-    }
-
-    .sf-product-card>a>div:last-child {
-        gap: 6px;
-        padding: 0 1px 1px;
-    }
-
-    .sf-product-card h3 {
-        display: -webkit-box;
-        overflow: hidden;
-        font-size: 14px;
-        line-height: 1.3;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-    }
-
-    .sf-product-card>a>div:last-child>div>p {
-        font-size: 11px;
-        line-height: 1.25;
-    }
-
-    .sf-product-card>a>div:last-child>p {
-        font-size: 13px;
-        line-height: 1.3;
-    }
-
-    .sf-product-card>button {
-        top: 6px;
-        right: 6px;
-        width: 24px;
-        height: 24px;
-    }
-
-    .sf-product-card>button svg {
-        width: 15px;
-        height: 15px;
+        padding: 0;
     }
 }
 
@@ -1496,4 +1459,119 @@ html:has(.storefront-theme) {
     .q-auth-legal {
         margin-top: 28px;
     }
+}
+
+/* Tema Obsidian & Brushed Brass khusus panel admin Quenchless Music (.q-admin) */
+.q-admin {
+    --qa-bg: #0E0E10;
+    --qa-sidebar: #111114;
+    --qa-surface: #141417;
+    --qa-card: #121215;
+    --qa-gold: #C9A05C;
+    --qa-gold-light: #DFBA78;
+    --qa-ivory: #F5F2EB;
+    --qa-ash: #9E9A92;
+    background-color: var(--qa-bg);
+    color: var(--qa-ivory);
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+}
+
+.q-admin-serif {
+    font-family: 'Playfair Display', ui-serif, Georgia, Cambria, serif;
+}
+
+.q-admin-logo-mark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1;
+}
+
+.q-admin-logo-script {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.38rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+}
+
+.q-admin-logo-swash {
+    width: 72%;
+    height: 9px;
+    margin-top: -1px;
+    margin-right: 1px;
+    color: var(--qa-gold);
+}
+
+.q-admin-logo-sub {
+    font-family: 'Kalam', cursive;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    margin-top: -1px;
+    margin-right: 2px;
+    color: rgba(245, 242, 235, 0.88);
+}
+
+.q-admin-sidebar {
+    background-color: var(--qa-sidebar) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.q-admin-sidebar [data-flux-navlist-item][data-current] {
+    background-color: rgba(201, 160, 92, 0.12) !important;
+    border-color: rgba(201, 160, 92, 0.32) !important;
+    color: #DFBA78 !important;
+}
+
+.q-admin-sidebar [data-flux-navlist-item]:hover:not([data-current]) {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: #F5F2EB !important;
+}
+
+.q-admin-btn-gold {
+    background: linear-gradient(135deg, #DFBA78 0%, #C9A05C 55%, #B58B47 100%);
+    color: #12100C;
+    border: 1px solid rgba(223, 186, 120, 0.7);
+    transition: filter 160ms ease, transform 160ms ease;
+}
+
+.q-admin-btn-gold:hover {
+    filter: brightness(1.07);
+}
+
+.q-admin-btn-gold:active {
+    transform: translateY(0.5px);
+}
+
+.q-admin-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background-color: #0E0E10;
+    color: #F5F2EB;
+    padding: 0.625rem 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.q-admin-input::placeholder {
+    color: #6F6B64;
+}
+
+.q-admin-input:focus {
+    outline: none;
+    border-color: #C9A05C;
+    box-shadow: 0 0 0 1px rgba(201, 160, 92, 0.45);
+}
+
+.q-admin-tabs {
+    scrollbar-width: none;
+}
+
+.q-admin-tabs::-webkit-scrollbar {
+    display: none;
 }

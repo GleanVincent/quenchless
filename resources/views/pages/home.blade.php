@@ -21,9 +21,9 @@
             </div>
             <div class="sf-hero-band-backlight pointer-events-none absolute inset-0" aria-hidden="true"></div>
             <picture class="pointer-events-none">
-                <source media="(min-width: 640px)" srcset="{{ asset('images/placeholders/hero-band-silhouette-wide.png') }}">
+                <source media="(min-width: 640px)" srcset="{{ asset('images/placeholders/hero-band-silhouette-wide.png') }}?v=2">
                 <img
-                    src="{{ asset('images/placeholders/hero-band-silhouette-mobile.png') }}"
+                    src="{{ asset('images/placeholders/hero-band-silhouette-mobile.png') }}?v=2"
                     alt=""
                     aria-hidden="true"
                     class="sf-hero-band-silhouette pointer-events-none absolute"

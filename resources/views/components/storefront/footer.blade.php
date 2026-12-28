@@ -180,10 +180,14 @@
         <div class="{{ $compact ? '' : 'mt-12 border-t border-white/10 pt-6' }} flex flex-col items-start justify-between gap-4 text-sm text-[#B8B5AE] sm:flex-row sm:items-center">
             <p>&copy; {{ date('Y') }} {{ config('quenchless.name') }}. Seluruh hak cipta dilindungi.</p>
             <div class="flex flex-wrap items-center gap-5">
-                <a href="{{ $homeUrl }}" class="transition hover:text-[#DFBA78]">Beranda</a>
                 <a href="{{ $homeUrl }}" class="transition hover:text-[#DFBA78]">Tentang Kami</a>
                 <a href="{{ $catalogUrl }}" class="transition hover:text-[#DFBA78]">Produk</a>
                 <a href="{{ $contactUrl }}" class="transition hover:text-[#DFBA78]">Hubungi</a>
+                @guest
+                    @if (\Illuminate\Support\Facades\Route::has('login'))
+                        <a href="{{ route('login') }}" class="text-white/45 transition hover:text-[#DFBA78]">Admin</a>
+                    @endif
+                @endguest
                 <span class="text-white/40">Est. {{ config('quenchless.established_year') }}</span>
             </div>
         </div>

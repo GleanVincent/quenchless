@@ -40,43 +40,42 @@ new class extends Component {
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-settings.layout heading="Update password" subheading="Ensure your account is using a long, random password to stay secure">
-        <form wire:submit="updatePassword" class="mt-6 space-y-6">
-            <flux:input
-                wire:model="current_password"
-                id="update_password_current_passwordpassword"
-                label="{{ __('Current password') }}"
-                type="password"
-                name="current_password"
-                required
-                autocomplete="current-password"
-            />
-            <flux:input
-                wire:model="password"
-                id="update_password_password"
-                label="{{ __('New password') }}"
-                type="password"
-                name="password"
-                required
-                autocomplete="new-password"
-            />
-            <flux:input
-                wire:model="password_confirmation"
-                id="update_password_password_confirmation"
-                label="{{ __('Confirm Password') }}"
-                type="password"
-                name="password_confirmation"
-                required
-                autocomplete="new-password"
-            />
+    <x-settings.layout heading="Ubah kata sandi" subheading="Gunakan kata sandi yang panjang dan kuat agar akun admin tetap aman.">
+        <form wire:submit="updatePassword" class="space-y-5">
+            <div>
+                <label for="update_password_current_password" class="mb-1.5 block text-xs font-semibold tracking-wide text-[#DFBA78]">Kata sandi saat ini</label>
+                <input id="update_password_current_password" wire:model="current_password" type="password" name="current_password" required autocomplete="current-password"
+                    class="q-admin-input">
+                @error('current_password')
+                    <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
 
-            <div class="flex items-center gap-4">
-                <div class="flex items-center justify-end">
-                    <flux:button variant="primary" type="submit" class="w-full">{{ __('Save') }}</flux:button>
-                </div>
+            <div>
+                <label for="update_password_password" class="mb-1.5 block text-xs font-semibold tracking-wide text-[#DFBA78]">Kata sandi baru</label>
+                <input id="update_password_password" wire:model="password" type="password" name="password" required autocomplete="new-password"
+                    class="q-admin-input">
+                @error('password')
+                    <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
 
-                <x-action-message class="me-3" on="password-updated">
-                    {{ __('Saved.') }}
+            <div>
+                <label for="update_password_password_confirmation" class="mb-1.5 block text-xs font-semibold tracking-wide text-[#DFBA78]">Konfirmasi kata sandi baru</label>
+                <input id="update_password_password_confirmation" wire:model="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                    class="q-admin-input">
+                @error('password_confirmation')
+                    <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex items-center gap-4 border-t border-white/[0.08] pt-5">
+                <button type="submit" class="q-admin-btn-gold min-h-10 rounded-lg px-5 text-sm font-semibold">
+                    Simpan
+                </button>
+
+                <x-action-message class="text-xs font-medium text-emerald-300" on="password-updated">
+                    Tersimpan.
                 </x-action-message>
             </div>
         </form>

@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Lobster&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@700&family=Lobster&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -25,81 +25,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const navbar = document.getElementById('sf-navbar');
-            const toggleButton = document.getElementById('sf-mobile-menu-toggle');
-            const closeButton = document.getElementById('sf-mobile-menu-close');
-            const mobileDrawer = document.getElementById('sf-mobile-menu');
-            const mobileBackdrop = document.getElementById('sf-mobile-backdrop');
-            const openIcon = document.getElementById('sf-menu-open-icon');
-            const closeIcon = document.getElementById('sf-menu-close-icon');
-
-            const setDrawerState = function (isOpen) {
-                if (!toggleButton || !mobileDrawer) {
-                    return;
-                }
-                toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                mobileDrawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-                mobileDrawer.classList.toggle('-translate-x-full', !isOpen);
-                mobileDrawer.classList.toggle('translate-x-0', isOpen);
-                if (mobileBackdrop) {
-                    mobileBackdrop.classList.toggle('opacity-0', !isOpen);
-                    mobileBackdrop.classList.toggle('pointer-events-none', !isOpen);
-                    mobileBackdrop.classList.toggle('opacity-100', isOpen);
-                    mobileBackdrop.classList.toggle('pointer-events-auto', isOpen);
-                }
-                document.body.classList.toggle('overflow-hidden', isOpen);
-                if (navbar) {
-                    navbar.classList.toggle('is-menu-open', isOpen);
-                }
-                if (openIcon && closeIcon) {
-                    openIcon.classList.toggle('hidden', isOpen);
-                    closeIcon.classList.toggle('hidden', !isOpen);
-                }
-            };
-
-            if (navbar) {
-                const updateNavbarState = function () {
-                    navbar.classList.toggle('is-scrolled', window.scrollY > 40);
-                };
-
-                updateNavbarState();
-                requestAnimationFrame(updateNavbarState);
-                window.addEventListener('load', updateNavbarState);
-                window.addEventListener('hashchange', updateNavbarState);
-                window.addEventListener('scroll', updateNavbarState, { passive: true });
-            }
-
-            if (toggleButton && mobileDrawer) {
-                toggleButton.addEventListener('click', function () {
-                    const isCurrentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
-                    setDrawerState(!isCurrentlyOpen);
-                });
-
-                if (closeButton) {
-                    closeButton.addEventListener('click', function () {
-                        setDrawerState(false);
-                    });
-                }
-
-                if (mobileBackdrop) {
-                    mobileBackdrop.addEventListener('click', function () {
-                        setDrawerState(false);
-                    });
-                }
-
-                mobileDrawer.querySelectorAll('a').forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        setDrawerState(false);
-                    });
-                });
-
-                document.addEventListener('keydown', function (event) {
-                    if (event.key === 'Escape') {
-                        setDrawerState(false);
-                    }
-                });
-            }
-
             const heroSection = document.getElementById('sf-hero-section');
             const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -146,22 +71,6 @@
                     queueParallax();
                 });
             }
-
-            document.querySelectorAll('[data-wishlist-toggle]').forEach(function (button) {
-                button.addEventListener('click', function (event) {
-                    event.preventDefault();
-                    const active = button.getAttribute('aria-pressed') === 'true';
-                    const nextState = !active;
-                    button.setAttribute('aria-pressed', nextState ? 'true' : 'false');
-                    button.classList.toggle('text-[#C9A05C]', nextState);
-                    button.classList.toggle('border-[#C9A05C]/60', nextState);
-                    button.classList.toggle('text-white/75', !nextState);
-                    const heartPath = button.querySelector('svg path');
-                    if (heartPath) {
-                        heartPath.setAttribute('fill', nextState ? 'currentColor' : 'none');
-                    }
-                });
-            });
         });
     </script>
 </body>

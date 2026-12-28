@@ -97,12 +97,6 @@ new #[Layout('components.layouts.auth')]
         <div class="relative">
             <flux:input wire:model="password" label="Kata sandi" type="password" name="password" required
                 autocomplete="current-password" placeholder="Masukkan kata sandi" viewable />
-
-            @if (Route::has('password.request'))
-                <x-text-link class="q-auth-link absolute right-0 top-0" href="{{ route('password.request') }}">
-                    Lupa kata sandi?
-                </x-text-link>
-            @endif
         </div>
 
         <!-- Remember Me -->

@@ -21,13 +21,26 @@ class ProductController extends Controller
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
+        $categories = ProductCatalog::categories();
+        $activeCategory = (string) $request->query('kategori', '');
+        if (! array_key_exists($activeCategory, $categories)) {
+            $activeCategory = '';
+        }
+        $onlyFeatured = $request->boolean('unggulan');
 
         $products = Product::query()
+            ->when($activeCategory !== '', function (Builder $query) use ($activeCategory): void {
+                $query->where('category', $activeCategory);
+            })
+            ->when($onlyFeatured, function (Builder $query): void {
+                $query->where('featured', true);
+            })
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $search = '%'.$search.'%';
 
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('name', 'like', $search)
+                        ->orWhere('subtitle', 'like', $search)
                         ->orWhere('category_label', 'like', $search);
                 });
             })
@@ -35,10 +48,24 @@ class ProductController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $categoryCounts = Product::query()
+            ->selectRaw('category, COUNT(*) as aggregate')
+            ->groupBy('category')
+            ->pluck('aggregate', 'category')
+            ->all();
+
+        $totalProducts = array_sum($categoryCounts);
+        $featuredCount = Product::query()->where('featured', true)->count();
+
         return view('admin.products.index', [
             'products' => $products,
             'search' => $search,
-            'categories' => ProductCatalog::categories(),
+            'activeCategory' => $activeCategory,
+            'onlyFeatured' => $onlyFeatured,
+            'categories' => $categories,
+            'categoryCounts' => $categoryCounts,
+            'totalProducts' => $totalProducts,
+            'featuredCount' => $featuredCount,
             'newProduct' => new Product,
         ]);
     }
