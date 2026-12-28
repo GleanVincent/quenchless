@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    protected $appends = ['image_url', 'image_object_position', 'gallery_urls'];
+    protected $appends = ['image_url', 'gallery_urls'];
 
     protected $fillable = [
         'slug',
@@ -18,10 +19,9 @@ class Product extends Model
         'price',
         'stock',
         'featured',
+        'is_published',
         'image',
         'gallery',
-        'image_position_x',
-        'image_position_y',
         'description',
         'specs',
     ];
@@ -32,11 +32,15 @@ class Product extends Model
             'price' => 'integer',
             'stock' => 'integer',
             'featured' => 'boolean',
+            'is_published' => 'boolean',
             'gallery' => 'array',
-            'image_position_x' => 'integer',
-            'image_position_y' => 'integer',
             'specs' => 'array',
         ];
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
     }
 
     public function resolveImageUrl(?string $path): string
@@ -101,13 +105,5 @@ class Product extends Model
             ])
             ->values()
             ->all();
-    }
-
-    public function getImageObjectPositionAttribute(): string
-    {
-        $x = max(0, min(100, (int) ($this->image_position_x ?? 50)));
-        $y = max(0, min(100, (int) ($this->image_position_y ?? 50)));
-
-        return "{$x}% {$y}%";
     }
 }

@@ -95,6 +95,63 @@ class AdminProductCrudTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_toggle_draft_status_and_hide_product_from_public(): void
+    {
+        $product = Product::query()->create($this->validProductDataForModel());
+
+        $this->actingAs($this->admin())
+            ->patch(route('admin.products.publish', $product))
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'is_published' => false,
+        ]);
+
+        // Admin masih bisa melihat halaman detail produk draft
+        $this->actingAs($this->admin())
+            ->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('Draft');
+
+        // Pengunjung publik tidak melihat produk draft di katalog maupun halaman detail
+        auth()->logout();
+        $this->get(route('catalog'))
+            ->assertOk()
+            ->assertDontSee($product->name);
+
+        $this->get(route('products.show', $product))
+            ->assertNotFound();
+    }
+
+    public function test_admin_can_adjust_product_stock_quickly(): void
+    {
+        $data = $this->validProductDataForModel();
+        $data['stock'] = 1;
+        $product = Product::query()->create($data);
+
+        $this->actingAs($this->admin())
+            ->patchJson(route('admin.products.stock', $product), ['delta' => -1])
+            ->assertOk()
+            ->assertJson(['stock' => 0]);
+
+        // Tidak boleh kurang dari 0
+        $this->actingAs($this->admin())
+            ->patchJson(route('admin.products.stock', $product), ['delta' => -1])
+            ->assertOk()
+            ->assertJson(['stock' => 0]);
+
+        $this->actingAs($this->admin())
+            ->patchJson(route('admin.products.stock', $product), ['delta' => 1])
+            ->assertOk()
+            ->assertJson(['stock' => 1]);
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'stock' => 1,
+        ]);
+    }
+
     public function test_customer_cannot_access_product_management(): void
     {
         $this->actingAs(User::factory()->create())

@@ -24,7 +24,7 @@
                 <p>Temukan instrumen pilihan dan ruang untuk terus berkarya bersama Quenchless Music.</p>
             </div>
 
-            <p class="q-auth-stage-foot relative z-10 hidden lg:block">{{ config('quenchless.showroom.address') }}</p>
+            <p class="q-auth-stage-foot relative z-10 hidden lg:block">{{ \App\Models\StoreProfile::current()->address }}</p>
         </aside>
 
         <main

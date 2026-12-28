@@ -177,7 +177,7 @@
                 </a>
             </div>
 
-            <div class="sf-products-grid grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
                 @foreach ($featuredProducts as $product)
                     <x-storefront.product-card :product="$product" />
                 @endforeach

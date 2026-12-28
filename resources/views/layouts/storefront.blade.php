@@ -1,10 +1,32 @@
+@php
+    $siteName = config('quenchless.name', 'Quenchless Music');
+    $pageTitle = $title ?? $siteName;
+    $pageDescription = $metaDescription ?? ($siteName . ' — Kurasi instrumen musik pilihan, showroom Palembang, dan konsultasi audio profesional.');
+    $pageType = $ogType ?? 'website';
+    $pageImage = $ogImage ?? asset('images/placeholders/showroom.jpg');
+    $pageUrl = $ogUrl ?? url()->current();
+@endphp
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? (config('quenchless.name') . (config('quenchless.tagline') ? ' — ' . config('quenchless.tagline') : '')) }}</title>
-    <meta name="description" content="{{ config('quenchless.name') }} — Kurasi instrumen musik premium, workshop luthier kustom, dan solusi audio studio profesional.">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+
+    {{-- Open Graph & Twitter Card (untuk preview rapi saat dibagikan ke WhatsApp / media sosial) --}}
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="{{ $pageType }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $pageUrl }}">
+    <meta property="og:image" content="{{ $pageImage }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:image" content="{{ $pageImage }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

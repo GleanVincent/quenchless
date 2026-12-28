@@ -415,11 +415,21 @@
             @endforeach
         </div>
 
-        <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#D8D3C8]">
-            <input type="checkbox" name="featured" value="1" @checked($value('featured', $product->featured))
-                class="size-4 rounded border-white/20 bg-[#0E0E10] accent-[#C9A05C] focus:ring-[#C9A05C]">
-            <span>Tampilkan sebagai produk unggulan</span>
-        </label>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#D8D3C8]">
+                <input type="hidden" name="is_published" value="0">
+                <input type="checkbox" name="is_published" value="1"
+                    @checked((bool) $value('is_published', $editing ? $product->is_published : true))
+                    class="size-4 rounded border-white/20 bg-[#0E0E10] accent-[#C9A05C] focus:ring-[#C9A05C]">
+                <span>Tampilkan di katalog publik</span>
+            </label>
+
+            <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#D8D3C8]">
+                <input type="checkbox" name="featured" value="1" @checked($value('featured', $product->featured))
+                    class="size-4 rounded border-white/20 bg-[#0E0E10] accent-[#C9A05C] focus:ring-[#C9A05C]">
+                <span>Tampilkan sebagai produk unggulan</span>
+            </label>
+        </div>
     </section>
 
     <div class="flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">

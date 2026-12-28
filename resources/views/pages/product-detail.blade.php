@@ -174,6 +174,13 @@
                                 {{ $product->category_label }}
                             </a>
 
+                            @if (! $product->is_published)
+                                <span class="text-white/25" aria-hidden="true">/</span>
+                                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-medium text-[#F5F2EB]">
+                                    Draft (hanya terlihat admin)
+                                </span>
+                            @endif
+
                             @if ($product->featured)
                                 <span class="text-white/25" aria-hidden="true">/</span>
                                 <span class="text-[#F5F2EB]/80">Koleksi Unggulan</span>
@@ -260,7 +267,7 @@
 
                     {{-- Info Kunjungan Showroom --}}
                     <p class="max-w-[62ch] text-sm leading-relaxed text-[#9E9A92]">
-                        Ingin mencoba langsung? Kunjungi showroom kami di {{ config('quenchless.showroom.address') }} ({{ config('quenchless.showroom.hours') }}) atau hubungi {{ $storeProfile->whatsapp_number }}.
+                        Ingin mencoba langsung? Kunjungi showroom kami di {{ $storeProfile->address }} ({{ $storeProfile->hours }}) atau hubungi {{ $storeProfile->whatsapp_number }}.
                     </p>
                 </div>
             </div>
@@ -280,7 +287,7 @@
                         </a>
                     </div>
 
-                    <div class="sf-products-grid grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5">
+                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                         @foreach ($relatedProducts as $related)
                             <x-storefront.product-card :product="$related" />
                         @endforeach

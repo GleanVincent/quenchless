@@ -6,6 +6,7 @@ use App\Data\ProductCatalog;
 use App\Models\Product;
 use App\Models\StoreProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -13,11 +14,15 @@ class StorefrontController extends Controller
 {
     public function home(): View
     {
+        $storeProfile = StoreProfile::current();
+
         return view('pages.home', [
+            'title' => config('quenchless.name', 'Quenchless Music').' — Showroom & Koleksi Instrumen Musik',
+            'metaDescription' => Str::limit(trim(preg_replace('/\s+/', ' ', (string) $storeProfile->description)), 160),
             'brands' => ProductCatalog::brands(),
             'highlights' => ProductCatalog::highlights(),
-            'storeProfile' => StoreProfile::current(),
-            'featuredProducts' => Product::query()
+            'storeProfile' => $storeProfile,
+            'featuredProducts' => Product::published()
                 ->where('featured', true)
                 ->orderBy('id')
                 ->limit(4)
@@ -39,7 +44,7 @@ class StorefrontController extends Controller
         $searchQuery = trim((string) ($filters['q'] ?? ''));
         $selectedSort = trim((string) ($filters['urutkan'] ?? 'unggulan'));
 
-        $query = Product::query()
+        $query = Product::published()
             ->when($selectedCategory !== '', fn ($query) => $query->where('category', $selectedCategory))
             ->when($searchQuery !== '', function ($query) use ($searchQuery): void {
                 $terms = preg_split('/\s+/', $searchQuery, -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -66,27 +71,37 @@ class StorefrontController extends Controller
         };
 
         $products = $query->get()->toArray();
-        $categoryCounts = Product::query()
+        $categoryCounts = Product::published()
             ->selectRaw('category, COUNT(*) as total')
             ->groupBy('category')
             ->pluck('total', 'category')
             ->all();
 
+        $categories = ProductCatalog::categories();
+        $catalogDescription = $selectedCategory !== '' && isset($categories[$selectedCategory])
+            ? 'Jelajahi koleksi '.$categories[$selectedCategory].' pilihan di showroom '.config('quenchless.name', 'Quenchless Music').'.'
+            : 'Jelajahi katalog gitar, bass, drum, keyboard, amplifier, dan audio di showroom '.config('quenchless.name', 'Quenchless Music').'.';
+
         return view('pages.catalog', [
             'title' => 'Katalog Produk — '.config('quenchless.name', 'Quenchless Music'),
+            'metaDescription' => $catalogDescription,
             'products' => $products,
-            'categories' => ProductCatalog::categories(),
+            'categories' => $categories,
             'categoryCounts' => $categoryCounts,
             'selectedCategory' => $selectedCategory,
             'selectedSort' => $selectedSort,
             'searchQuery' => $searchQuery,
-            'totalProducts' => Product::count(),
+            'totalProducts' => Product::published()->count(),
         ]);
     }
 
     public function show(Product $product): View
     {
-        $relatedProducts = Product::query()
+        if (! $product->is_published && ! auth()->user()?->isAdmin()) {
+            abort(404);
+        }
+
+        $relatedProducts = Product::published()
             ->whereKeyNot($product->getKey())
             ->orderByRaw('CASE WHEN category = ? THEN 0 ELSE 1 END', [$product->category])
             ->orderByDesc('featured')
@@ -104,8 +119,16 @@ class StorefrontController extends Controller
             $formattedPrice
         );
 
+        $productMetaDescription = Str::limit(
+            trim($product->subtitle.' · '.$formattedPrice.' — '.preg_replace('/\s+/', ' ', (string) $product->description)),
+            160
+        );
+
         return view('pages.product-detail', [
-            'title' => $product->name.' — '.config('quenchless.name', 'Quenchless Music'),
+            'title' => $product->name.' ('.$formattedPrice.') — '.config('quenchless.name', 'Quenchless Music'),
+            'metaDescription' => $productMetaDescription,
+            'ogType' => 'product',
+            'ogImage' => $product->image_url,
             'product' => $product,
             'formattedPrice' => $formattedPrice,
             'whatsappUrl' => ProductCatalog::whatsappUrl($whatsappMessage),
@@ -124,11 +147,12 @@ class StorefrontController extends Controller
 
         return view('pages.contact', [
             'title' => 'Hubungi Kami — '.config('quenchless.name', 'Quenchless Music'),
+            'metaDescription' => 'Hubungi '.config('quenchless.name', 'Quenchless Music').' via WhatsApp '.$storeProfile->whatsapp_number.' atau kunjungi showroom di '.$storeProfile->address.'.',
             'storeProfile' => $storeProfile,
             'whatsappUrl' => ProductCatalog::whatsappUrl($whatsappMessage),
-            'instagramUrl' => config('quenchless.social.instagram'),
-            'facebookUrl' => config('quenchless.social.facebook'),
-            'mapsUrl' => config('quenchless.showroom.maps_url'),
+            'instagramUrl' => $storeProfile->instagram_url,
+            'facebookUrl' => $storeProfile->facebook_url,
+            'mapsUrl' => $storeProfile->maps_url,
             'mapsEmbedUrl' => config('quenchless.showroom.maps_embed_url'),
         ]);
     }

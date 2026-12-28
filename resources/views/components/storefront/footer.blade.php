@@ -8,13 +8,13 @@
     $contactUrl = \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : $homeUrl . '#kontak';
     $whatsappUrl = \App\Data\ProductCatalog::whatsappUrl();
     $storeProfile = \App\Models\StoreProfile::current();
-    $showroomAddress = config('quenchless.showroom.address');
-    $showroomEmail = config('quenchless.showroom.email');
-    $showroomHours = config('quenchless.showroom.hours');
-    $mapsUrl = config('quenchless.showroom.maps_url');
+    $showroomAddress = $storeProfile->address;
+    $showroomEmail = $storeProfile->email;
+    $showroomHours = $storeProfile->hours;
+    $mapsUrl = $storeProfile->maps_url;
     $mapsEmbedUrl = config('quenchless.showroom.maps_embed_url');
-    $facebookUrl = config('quenchless.social.facebook');
-    $instagramUrl = config('quenchless.social.instagram');
+    $facebookUrl = $storeProfile->facebook_url;
+    $instagramUrl = $storeProfile->instagram_url;
 @endphp
 
 <footer id="kontak" class="relative overflow-hidden border-t border-[#C9A05C]/25 bg-[#0A0A0C] text-white">

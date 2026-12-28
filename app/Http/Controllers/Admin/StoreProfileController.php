@@ -22,6 +22,12 @@ class StoreProfileController extends Controller
         $data = $request->validate([
             'description' => ['required', 'string', 'max:2000'],
             'whatsapp_number' => ['required', 'string', 'max:25', 'regex:/^\+?[0-9][0-9\s().-]{7,23}$/'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'hours' => ['nullable', 'string', 'max:150'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'instagram_url' => ['nullable', 'url', 'max:255'],
+            'facebook_url' => ['nullable', 'url', 'max:255'],
+            'maps_url' => ['nullable', 'url', 'max:500'],
         ]);
 
         $profile = StoreProfile::query()->first() ?? new StoreProfile;

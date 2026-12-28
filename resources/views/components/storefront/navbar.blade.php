@@ -19,38 +19,40 @@
     class="sf-navbar {{ $isAdmin ? '' : 'sf-navbar--visitor' }} fixed top-0 right-0 left-0 z-50 border-b border-transparent {{ $solid ? 'is-scrolled sf-navbar--solid' : '' }}"
 >
     <div class="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 lg:px-8">
-        <!-- Kiri: Menu Publik Desktop / Tombol Sidebar HP -->
+        <!-- Kiri: Tombol Burger (khusus Admin di HP & Desktop) / Menu Publik Desktop (Pengunjung) -->
         <div class="flex min-w-0 items-center justify-start">
-            <nav aria-label="Navigasi utama" class="sf-desktop-nav hidden items-center lg:flex">
-                <a href="{{ $homeUrl }}"
-                    class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('home') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
-                    Tentang Kami
-                </a>
-                <a href="{{ $catalogUrl }}"
-                    class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('catalog', 'products.show') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
-                    Produk
-                </a>
-                <a href="{{ $contactUrl }}"
-                    class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('contact') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
-                    Hubungi
-                </a>
-            </nav>
-
-            <button
-                id="sf-mobile-menu-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="sf-mobile-menu"
-                aria-label="Buka menu navigasi"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition hover:border-[#C9A05C]/60 hover:text-[#C9A05C] lg:hidden"
-            >
-                <svg id="sf-menu-open-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M4 12h16M4 17.5h16" />
-                </svg>
-                <svg id="sf-menu-close-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
-                </svg>
-            </button>
+            @if ($isAdmin)
+                <button
+                    id="sf-mobile-menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="sf-mobile-menu"
+                    aria-label="Buka menu navigasi admin"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition hover:border-[#C9A05C]/60 hover:text-[#C9A05C]"
+                >
+                    <svg id="sf-menu-open-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M4 12h16M4 17.5h16" />
+                    </svg>
+                    <svg id="sf-menu-close-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+                    </svg>
+                </button>
+            @else
+                <nav aria-label="Navigasi utama" class="sf-desktop-nav hidden items-center lg:flex">
+                    <a href="{{ $homeUrl }}"
+                        class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('home') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
+                        Tentang Kami
+                    </a>
+                    <a href="{{ $catalogUrl }}"
+                        class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('catalog', 'products.show') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
+                        Produk
+                    </a>
+                    <a href="{{ $contactUrl }}"
+                        class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('contact') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
+                        Hubungi
+                    </a>
+                </nav>
+            @endif
         </div>
 
         <!-- Tengah: Logo Script Quenchless Music -->
@@ -63,24 +65,8 @@
             <span class="sf-logo-sub leading-none">Music</span>
         </a>
 
-        <!-- Kanan: Menu Admin Sebaris (Tanpa Hamburger) + Akun & WhatsApp -->
+        <!-- Kanan: Akun & WhatsApp -->
         <div class="flex min-w-0 items-center justify-end gap-2 sm:gap-3.5">
-            @if ($isAdmin)
-                <nav aria-label="Kelola toko" class="sf-desktop-nav sf-admin-nav hidden items-center lg:flex">
-                    <a href="{{ route('admin.products.index') }}"
-                        aria-label="Kelola produk"
-                        class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('admin.products.*') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
-                        Kelola Produk
-                    </a>
-                    <a href="{{ route('admin.dashboard') }}"
-                        aria-label="Profil toko"
-                        class="whitespace-nowrap transition hover:text-[#DFBA78] {{ request()->routeIs('admin.dashboard') ? 'is-active text-[#DFBA78]' : 'text-[#F5F2EB]/90' }}">
-                        Profil Toko
-                    </a>
-                </nav>
-
-                <span class="hidden h-4 w-px shrink-0 bg-white/15 lg:block" aria-hidden="true"></span>
-            @endif
 
             @if ($isAuthenticated)
                 <details class="sf-account-dropdown group relative">
@@ -145,54 +131,54 @@
     </div>
 </header>
 
-<!-- Backdrop Sidebar HP & Tablet -->
-<div
-    id="sf-mobile-backdrop"
-    aria-hidden="true"
-    class="pointer-events-none fixed inset-0 z-[60] bg-black/70 opacity-0 backdrop-blur-xs transition-opacity duration-300 lg:hidden"
-></div>
+@if ($isAdmin)
+    <!-- Backdrop Sidebar Admin (HP & Desktop) -->
+    <div
+        id="sf-mobile-backdrop"
+        aria-hidden="true"
+        class="pointer-events-none fixed inset-0 z-[60] bg-black/70 opacity-0 backdrop-blur-xs transition-opacity duration-300"
+    ></div>
 
-<!-- Sidebar Menu HP & Tablet (Satu Navigasi Terpadu) -->
-<aside
-    id="sf-mobile-menu"
-    aria-label="Sidebar navigasi seluler"
-    aria-hidden="true"
-    class="fixed inset-y-0 left-0 z-[70] flex w-[min(82vw,320px)] -translate-x-full flex-col border-r border-white/10 bg-[#101013] shadow-2xl transition-transform duration-300 ease-out lg:hidden"
->
-    <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-        <a href="{{ $homeUrl }}" aria-label="Quenchless Music — Beranda"
-            class="sf-logo-mark sf-logo-mark--sidebar inline-flex flex-col items-end text-white transition-colors hover:text-[#DFBA78]">
-            <span class="sf-logo-script leading-none">Quenchless</span>
-            <svg class="sf-logo-swash" viewBox="0 0 180 14" fill="none" aria-hidden="true">
-                <path d="M6 9.5C52 3.2 98 4.2 134 8.2C152 10.1 166 9.6 175 7.6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-            </svg>
-            <span class="sf-logo-sub leading-none">Music</span>
-        </a>
-        <button
-            id="sf-mobile-menu-close"
-            type="button"
-            aria-label="Tutup menu navigasi"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/80 transition hover:border-[#C9A05C]/60 hover:text-[#C9A05C]"
-        >
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
-            </svg>
-        </button>
-    </div>
+    <!-- Sidebar Burger Khusus Admin (HP & Desktop) -->
+    <aside
+        id="sf-mobile-menu"
+        aria-label="Sidebar navigasi admin"
+        aria-hidden="true"
+        class="fixed inset-y-0 left-0 z-[70] flex w-[min(82vw,320px)] -translate-x-full flex-col border-r border-white/10 bg-[#101013] shadow-2xl transition-transform duration-300 ease-out"
+    >
+        <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <a href="{{ $homeUrl }}" aria-label="Quenchless Music — Beranda"
+                class="sf-logo-mark sf-logo-mark--sidebar inline-flex flex-col items-end text-white transition-colors hover:text-[#DFBA78]">
+                <span class="sf-logo-script leading-none">Quenchless</span>
+                <svg class="sf-logo-swash" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+                    <path d="M6 9.5C52 3.2 98 4.2 134 8.2C152 10.1 166 9.6 175 7.6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+                <span class="sf-logo-sub leading-none">Music</span>
+            </a>
+            <button
+                id="sf-mobile-menu-close"
+                type="button"
+                aria-label="Tutup menu navigasi"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/80 transition hover:border-[#C9A05C]/60 hover:text-[#C9A05C]"
+            >
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+                </svg>
+            </button>
+        </div>
 
-    <nav aria-label="Navigasi seluler" class="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-5">
-        <div class="flex flex-col gap-1.5">
-            <a href="{{ $homeUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('home') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
-                Tentang Kami
-            </a>
-            <a href="{{ $catalogUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('catalog', 'products.show') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
-                Produk
-            </a>
-            <a href="{{ $contactUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('contact') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
-                Hubungi
-            </a>
+        <nav aria-label="Navigasi seluler admin" class="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-5">
+            <div class="flex flex-col gap-1.5">
+                <a href="{{ $homeUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('home') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
+                    Tentang Kami
+                </a>
+                <a href="{{ $catalogUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('catalog', 'products.show') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
+                    Produk
+                </a>
+                <a href="{{ $contactUrl }}" class="rounded-lg px-3.5 py-2.5 text-base font-medium transition hover:bg-white/5 hover:text-[#C9A05C] {{ request()->routeIs('contact') ? 'bg-white/5 text-[#DFBA78]' : 'text-white/90' }}">
+                    Hubungi
+                </a>
 
-            @if ($isAdmin)
                 <div class="mt-3 border-t border-white/10 pt-3">
                     <p class="px-3.5 pb-1.5 text-[11px] font-medium text-[#C9A05C]">
                         Kelola toko
@@ -206,20 +192,9 @@
                         Profil toko
                     </a>
                 </div>
-            @endif
-        </div>
+            </div>
 
-        <div class="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-4">
-            <a
-                href="{{ $whatsappUrl }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sf-btn-gold inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold"
-            >
-                Chat via WhatsApp
-            </a>
-
-            @if ($isAuthenticated)
+            <div class="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-4">
                 <div class="grid grid-cols-2 gap-2">
                     @if (\Illuminate\Support\Facades\Route::has('settings.profile'))
                         <a
@@ -241,10 +216,48 @@
                         </form>
                     @endif
                 </div>
-            @endif
+            </div>
+        </nav>
+    </aside>
+@else
+    <!-- Bottom Navigation Bar HP & Tablet khusus Pengunjung (Floating Full-Width Liquid Glass) -->
+    <nav
+        aria-label="Navigasi bawah seluler"
+        class="sf-liquid-nav-wrap pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center lg:hidden"
+    >
+        <div
+            id="sf-liquid-nav"
+            class="sf-liquid-nav pointer-events-auto grid w-full max-w-lg grid-cols-3 items-center gap-1 p-1"
+        >
+            <a href="{{ $homeUrl }}"
+                aria-current="{{ request()->routeIs('home') ? 'page' : 'false' }}"
+                class="sf-liquid-nav-item {{ request()->routeIs('home') ? 'is-active' : '' }}">
+                <svg class="h-[22px] w-[22px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                <span>Beranda</span>
+            </a>
+
+            <a href="{{ $catalogUrl }}"
+                aria-current="{{ request()->routeIs('catalog', 'products.show') ? 'page' : 'false' }}"
+                class="sf-liquid-nav-item {{ request()->routeIs('catalog', 'products.show') ? 'is-active' : '' }}">
+                <svg class="h-[22px] w-[22px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                <span>Produk</span>
+            </a>
+
+            <a href="{{ $contactUrl }}"
+                aria-current="{{ request()->routeIs('contact') ? 'page' : 'false' }}"
+                class="sf-liquid-nav-item {{ request()->routeIs('contact') ? 'is-active' : '' }}">
+                <svg class="h-[22px] w-[22px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                </svg>
+                <span>Hubungi</span>
+            </a>
         </div>
     </nav>
-</aside>
+@endif
 
 <script>
     (function () {

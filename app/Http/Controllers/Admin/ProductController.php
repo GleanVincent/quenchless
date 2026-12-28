@@ -6,6 +6,7 @@ use App\Data\ProductCatalog;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -27,6 +28,7 @@ class ProductController extends Controller
             $activeCategory = '';
         }
         $onlyFeatured = $request->boolean('unggulan');
+        $onlyDraft = $request->boolean('draft');
 
         $products = Product::query()
             ->when($activeCategory !== '', function (Builder $query) use ($activeCategory): void {
@@ -34,6 +36,9 @@ class ProductController extends Controller
             })
             ->when($onlyFeatured, function (Builder $query): void {
                 $query->where('featured', true);
+            })
+            ->when($onlyDraft, function (Builder $query): void {
+                $query->where('is_published', false);
             })
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $search = '%'.$search.'%';
@@ -56,16 +61,19 @@ class ProductController extends Controller
 
         $totalProducts = array_sum($categoryCounts);
         $featuredCount = Product::query()->where('featured', true)->count();
+        $draftCount = Product::query()->where('is_published', false)->count();
 
         return view('admin.products.index', [
             'products' => $products,
             'search' => $search,
             'activeCategory' => $activeCategory,
             'onlyFeatured' => $onlyFeatured,
+            'onlyDraft' => $onlyDraft,
             'categories' => $categories,
             'categoryCounts' => $categoryCounts,
             'totalProducts' => $totalProducts,
             'featuredCount' => $featuredCount,
+            'draftCount' => $draftCount,
             'newProduct' => new Product,
         ]);
     }
@@ -161,6 +169,33 @@ class ProductController extends Controller
             : 'Produk dihapus dari daftar unggulan.');
     }
 
+    public function togglePublished(Product $product): RedirectResponse
+    {
+        $product->update(['is_published' => ! $product->is_published]);
+
+        return back()->with('status', $product->is_published
+            ? 'Produk sekarang tampil di katalog publik.'
+            : 'Produk disembunyikan sebagai draft.');
+    }
+
+    public function adjustStock(Request $request, Product $product): RedirectResponse|JsonResponse
+    {
+        $data = $request->validate([
+            'delta' => ['required', 'integer', Rule::in([-1, 1])],
+        ]);
+
+        $nextStock = max(0, (int) $product->stock + (int) $data['delta']);
+        $product->update(['stock' => $nextStock]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'stock' => $nextStock,
+            ]);
+        }
+
+        return back()->with('status', "Stok {$product->name} diperbarui menjadi {$nextStock}.");
+    }
+
     private function validatedProductData(Request $request, ?Product $product = null): array
     {
         $data = $request->validate([
@@ -174,8 +209,6 @@ class ProductController extends Controller
             'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remove_gallery' => ['nullable', 'array'],
             'remove_gallery.*' => ['string', 'max:500'],
-            'image_position_x' => ['nullable', 'integer', 'min:0', 'max:100'],
-            'image_position_y' => ['nullable', 'integer', 'min:0', 'max:100'],
             'description' => ['required', 'string', 'max:5000'],
             'specs' => ['nullable', 'array', 'max:12'],
             'specs.*.name' => ['nullable', 'string', 'max:80'],
@@ -205,8 +238,9 @@ class ProductController extends Controller
 
         $data['category_label'] = ProductCatalog::categories()[$data['category']];
         $data['featured'] = $request->boolean('featured');
-        $data['image_position_x'] = (int) ($data['image_position_x'] ?? $product?->image_position_x ?? 50);
-        $data['image_position_y'] = (int) ($data['image_position_y'] ?? $product?->image_position_y ?? 50);
+        $data['is_published'] = $request->has('is_published')
+            ? $request->boolean('is_published')
+            : ($product?->is_published ?? true);
         $data['specs'] = $specs;
 
         return $data;

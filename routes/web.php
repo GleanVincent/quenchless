@@ -32,6 +32,8 @@ Route::middleware(['auth', 'admin'])
         Route::get('products/{product}/edit', fn (Product $product) => redirect()->to(route('admin.products.index').'#product-'.$product->id))->name('products.edit');
         Route::resource('products', ProductController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::patch('products/{product}/featured', [ProductController::class, 'toggleFeatured'])->name('products.featured');
+        Route::patch('products/{product}/publish', [ProductController::class, 'togglePublished'])->name('products.publish');
+        Route::patch('products/{product}/stock', [ProductController::class, 'adjustStock'])->name('products.stock');
     });
 
 Route::middleware(['auth', 'admin'])->group(function () {
